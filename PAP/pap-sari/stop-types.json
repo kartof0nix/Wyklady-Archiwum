@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-04-21T10:57:24.9892513Z",
+  "stopTypes": [
+    {
+      "id": 1,
+      "description": "tylko dla wsiadających"
+    },
+    {
+      "id": 2,
+      "description": "tylko dla wysiadających"
+    }
+  ]
+}

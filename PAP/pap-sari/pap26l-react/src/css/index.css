@@ -1,0 +1,69 @@
+@import url(base.css);
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100vw;
+  max-width: 100vw;
+  align-items: stretch;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+
+/* 
+:root {
+  --AppRoot-menu: 1fr;
+  --AppRoot-content: 1fr;
+} */
+
+.AppRoot{
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "menu content"
+    "footer footer"; 
+  grid-template-columns: 0fr 3fr;
+  /* grid-template-rows: min-content max-content min-content; */
+  min-height: 100vh;
+  grid-template-rows: min-content 1fr min-content;
+  align-items: stretch;
+  gap: 3px;
+}
+.AppRoot-Header{
+  grid-area: header;
+}
+
+.AppRoot-Menu{
+  /* border: 2px solid red; */
+  grid-area: menu;
+  height: 100%;
+}
+.AppRoot-Content{
+  grid-area: content;
+  height: 100%;
+
+}
+.AppRoot-Footer{
+  grid-area: footer;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+  /* background-color: var(--data-bg); */
+  width: fit-content;
+}
+
+.emoji-button{
+  border: var(--accent-border) 1px;
+  border-style: solid;
+
+}

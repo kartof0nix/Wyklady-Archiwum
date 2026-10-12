@@ -1,0 +1,102 @@
+@import url(base.css);
+
+#topbar-main{
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.topbar {
+  background: var(--accent-bg);
+  text-align: center;
+  align-content: center;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+#topbar-left{
+  justify-content: flex-start;
+}
+
+#topbar-center{
+  justify-content: center;
+  justify-self: center;
+}
+
+#topbar-right{
+  justify-content: flex-end;
+}
+
+
+.topEntry {
+  background: var(--social-bg);
+  width: max-content;
+
+  float: left;
+  padding: 2px;
+  margin: 2px 2px;
+  border-color: var(--accent-border);
+  border-width: 1px 1px;
+  border-radius: 5px;
+  border-style: solid;
+}
+
+.topEntry:hover{
+  background: var(--accent-bg);
+  cursor: default;
+}
+
+.userModal{
+  background-color: var(--bg);
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.userModal > button:first-child {
+  align-self: flex-end;
+}
+
+.userMenu{
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.userMenu .topEntry {
+  width: 100%;
+  display: block;
+  text-align: center;
+  padding: 8px;
+  margin: 0;
+  border-radius: 5px;
+  background: var(--social-bg);
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+  border: 1px solid var(--accent-border);
+}
+
+.userMenu .topEntry:hover {
+  background: var(--accent-bg);
+}
+
+.userMenu p {
+  text-align: center;
+  margin: 4px 0;
+  font-size: 0.9em;
+}
+
+.userMenuEntry{
+  width: 100%;
+  display: block;
+}

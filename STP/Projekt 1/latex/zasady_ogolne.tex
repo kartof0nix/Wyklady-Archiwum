@@ -1,0 +1,65 @@
+% !TEX encoding = utf8
+\newlength\fwidth
+\newlength\fheight
+
+\chapter{Zasady ogólne}
+\section{Odpowiedni styl \LaTeX a}
+Do opracowania sprawozdań z~projektów i~ćwiczeń laboratoryjnych należy wykorzystać klasę \verb+mwrep+ z~pakietu klas \verb+mwcls+ oraz klasę \verb+polski+. Dzięki temu system \LaTeX automatycznie uwzględni podczas składu dokumentu normy stosowane w~Polsce, np. sposób numerowania i~składu tytułów oraz akapitów. W~przypadku dłuższych opracowań (książek, prac dyplomowych) należy wykorzystać klasę \verb+mwbk+. Użycie standardowych klas \verb+article+, \verb+raport+ czy \verb+book+ spowoduje zastosowanie anglosaskich norm składu dokumentów.
+
+\section{Zgodność z polskimi normami dotyczącymi przygotowywania publikacji}
+Niestety, klasa \verb+mwrep+ i~pakiet \verb+polski+ nie zapobiegną celowym błędom. Na przykład, cudzysłów oznaczamy znakami  \verb+,,+ (dwa przecinki) oraz  \verb+''+ (dwa apostrofy), co zostaje w~dokumencie wynikowym złożone jako ,, oraz ''. Sekwencja znaków  \verb+``+ (dwa znaki typu grawis) oraz  \verb+''+ zostaje złożona jako `` oraz '', co odpowiada normom anglosaskim.
+
+Należy unikać samotnych pojedynczych znaków (i, a, o, w) na końcu wiersza. Aby temu zapobiec, stosujemy znak tyldy, który zabrania przejścia do nowej linii. Zamiast \verb+w algorytmie+, piszemy \verb+w~algorytmie+.
+
+\section{Kodowanie znaków}
+Rekomendowane jest użycie kodowania \texttt{UTF-8}. Wymaga to umieszczenie w~preambule (głównego) dokumentu sekwencji \verb|\usepackage[utf8]{inputenc}|, natomiast na początku każdego pliku \verb|*.tex| należy umieścić sekwencję \verb|% !TEX encoding = utf8|. Kodowanie \texttt{cp1250} (zwane również \texttt{windows-1250}) nie jest polecane ponieważ system Overleaf obsługuje wyłącznie system \texttt{UTF-8}.
+
+\section{Styl językowy sprawozdania}
+Każde zdanie musi zawierać podmiot i~orzeczenie. Sprawozdanie należy pisać poprawną polszczyzną, bez stosowania żargonu i~anglicyzmów. Najlepiej stosować formę bezosobową, tzn. sformułowania typu: \emph{zaimplementowano algorytm\ldots, zwiększono/zmniejszono parametr\ldots, na rys. \ldots przedstawiono\ldots, tabela \ldots przedstawia \ldots} itp. Nie piszemy w~pierwszej osobie, zarówno liczbie pojedynczej, jak i~mnogiej.
+
+\section{Omówienie wyników}
+W~sprawozdaniu należy omówić wszystkie rysunki i~tabele. Błędem jest zamieszczanie kilku lub nawet kilkunastu rysunków bez jakiegokolwiek komentarza. W~niektórych oczywistych przypadkach można omówić kilka rysunków lub tabeli grupowo, np. pisząc: \emph{Na rysunkach 1-5 przedstawiono wyniki symulacji dla wybranych wartości parametrów}. Oczywiście, podpisy lub legendy rysunków muszą precyzyjnie określać wartości parametrów.
+
+Wszelkie zadania zawierające słowo ,,dobierz'' wymagają omówienia sposobu doboru wartości wybranego parametru. W~szczególności, należy omówić (i~zilustrować odpowiednim rysunkiem) wpływ wartości parametru na wyniki symulacji lub eksperymentów. Zdanie: \emph{Dobrano wartość parametru} nie jest prawidłowym sposobem dokumentacji wyników.
+
+Omówienie rysunków i~tabeli nie może być lakoniczne. Należy precyzyjnie opisać jaki rezultat osiągnięto, do czego prowadzi zmiana parametrów. Czasami można podać najważniejszy rezultat liczbowy, np. pisząc: \emph{zmiana parametru prowadzi do polepszenia jakości o~50\%}. Zwykle wartości liczbowe podajemy w~tabelach, natomiast w~opisie staramy się podsumować jakościowo otrzymane rezultaty, np. pisząc: \emph{najlepsze wyniki osiągnięto dla parametru $a$ równego 10}. Opis nie może być przesadnie szczegółowy. Nie należy oczywiście w~tekście podawać wszystkich wyników zestawionych w~tabeli. Jeżeli na rysunku pokazano kilka wykresów dla różnych wartości pewnego parametru, nie należy słownie opisywać kształtu każdej krzywej i~ich wzajemnych relacji. W~takiej sytuacji należy powiedzieć która wartość parametru okazała się najlepsza.
+
+\section{Odręczne wzory i~rysunki}
+W~sprawozdaniu nie można zamieszczać zdjęć odręcznie napisanych wzorów i~rysunków, a~także zdjęć fragmentów książek i~innych materiałów, które zostały przygotowane przez innych autorów. Sprawozdanie zawierające takie elementy składowe wygląda wyjątkowo nieprofesjonalnie. 
+
+\section{Rysunki z~innych publikacji}
+Jeżeli licencja na to pozwala, w~opracowywanym sprawozdaniu lub pracy dyplomowej można zamieścić rysunki z~innej publikacji. Należy wówczas obowiązkowo podać źródło, z~którego pochodzi ten rysunek.
+
+\section{Wzory matematyczne}
+Równania matematyczne muszą być przygotowane przy wykorzystaniu systemu \LaTeX. Wszystkie wzory muszą być ponumerowane.
+
+\section{Znaki przestankowe}
+Przed znakami przestankowymi nie ma spacji, natomiast występuje ona po znaku przestankowym. Przykłady błędów są następujące: \emph{Na rys.1 podano wyniki symulacji. W~tab. 2podano wskaźniki jakości. W~trakcie symulacji zmieniano parametry $a$,$b$,$c$ oraz $d$ .}
+
+\section{Odwołania do wzorów, rysunków i~tabel}
+Wszystkie wzory matematyczne, rysunki oraz tabele powinny być ponumerowane oraz być odpowiednio podpisane. W~tekście sprawozdania powołujemy się na wzory, rysunki i~tabele podając odpowiednie numery, np. \emph{Wyniki przedstawiono na rys. 1 oraz w~tab. 3}. Każdy ze~wzorów, rysunków i~tabel musi mieć unikalny identyfikator, który wstawiany jest poleceniem \verb+\label{identyfikator}+. Odwołanie do odpowiedniego rysunku lub tabeli, czyli wstawienie do dokumentu odpowiedniego numeru, umożliwia polecenie \verb+\ref{identyfikator}+.
+
+Nie stosujemy określeń typu: \emph{na rysunku poniżej/powyżej/3 strony później}. System \LaTeX \ najczęściej sam rozmieszcza rysunki oraz tabele, a~więc dopisanie fragmentu tekstu zazwyczaj powoduje, że układ rysunków i~tabel zmienia się.
+
+\section{Pozycjonowanie rysunków i~tabel}
+Zgodnie z~filozofia systemu \LaTeX, wszystkie rysunki i~tabele powinniśmy umieszczać jako ,,pływające", a~więc w otoczeniu \verb+figure+ oraz \verb+table+. Możliwe pozycje są następujące: \verb+[t]+ -- na górze strony, \verb+[b]+ -- na dole strony, \verb+[p]+ -- na stronie rysunków/tabel (możliwe są również kombinacje tych opcji). Można również zastosować opcję \verb+[h]+ (jeżeli się da, to w~tym miejscu). Wymienione opcje działają dobrze, pod warunkiem jednak, że w~dokumencie znajduje się ,,odpowiednia'' ilość tekstu, wystarczająca do ładnego ułożenia razem z~rysunkami i~tabelami. Niestety, jeżeli rysunków i~tabel jest znacznie więcej niż tekstu, mogą się one znajdować w~złożonym dokumencie daleko od miejsca, w~którym są omawiane. Należy wówczas zastosować opcję \verb+[H]+ z~pakietu \verb+float+ (dokładnie w~tym miejscu). Wadą takiego rozwiązania jest prawdopodobieństwo wystąpienia pustych fragmentów stron, ale rysunki i~tabele są dokładnie w~tym miejscu, w~którym wskażemy. Aby uniknąć umieszczenia rysunków w~tekście kolejnego rozdziału albo na końcu dokumentu należy zastosować polecenie \verb+\FloatBarrier+ z~pakietu \verb+placeins+.
+
+\section{Wyliczenia}
+Środowisko \verb+itemize+ służy do składania krótkich wyliczeń. Każdy wiersz zaczyna się małą literą, kończy przecinkiem, ostatni wiersz wyliczenia kończy się kropką, na przykład:
+\begin{itemize}
+\item pierwsza obserwacja,
+\item druga obserwacja,
+\item trzecia obserwacja.
+\end{itemize}
+Środowisko \verb+enumerate+ służy do składania dłuższych wyliczeń. Każdy wiersz zaczyna się wielką literą i~kończy kropką (jedno lub kilka zdań), na przykład:
+\begin{enumerate}
+\item Jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań.
+\item Jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań.
+\item Jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań, jedno lub kilka zdań.
+\end{enumerate}
+
+\section{Kody programów}
+W~sprawozdaniu można umieścić kod programu, służącego do rozwiązania zadania lub kluczowe fragmenty programu. W~obu przypadkach program musi być dobrze opisany. Opis kodu może być zawarty w~komentarzach, będących częścią listingu, lub zostać dodany jako osobny fragment tekstu.
+
+\section{,,Poprawianie'' \LaTeX a}
+Jak już wspomniano we wstępnie, system składu \LaTeX \ w~taki sposób układa poszczególne partie tekstu oraz elementy dodatkowe (rysunki, tabele itp.), aby cały dokument wyglądał możliwie dobrze. \LaTeX \ automatycznie dobiera odstępy, np. odstępy pionowe między tekstem a~wzorami matematycznymi. Niekiedy \LaTeX \ generuje 2-3 linie tekstu na ostatniej stronie albo wstawia bardzo duże odstępy między akapitami i~wzorami. Należy wówczas spróbować minimalnie zredukować ilość tekstu albo wymiary rysunków, natomiast odradzane jest ,,ręczne poprawianie'' \LaTeX a, np. redukując odstępy pionowe między tekstem, wzorami i~rysunkami.

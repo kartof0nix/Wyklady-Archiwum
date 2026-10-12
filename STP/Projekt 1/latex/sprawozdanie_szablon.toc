@@ -1,0 +1,12 @@
+\contentsline {chapter}{\numberline {1\relax .\enspace }Zadania Obowiązkowe}{2}{}%
+\contentsline {section}{\numberline {1.1\relax .\enspace }Wstęp}{2}{}%
+\contentsline {section}{\numberline {1.2\relax .\enspace }Zadanie 1}{2}{}%
+\contentsline {section}{\numberline {1.3\relax .\enspace }Zadanie 2}{4}{}%
+\contentsline {subsection}{\numberline {1.3.1\relax .\enspace }Weryfikacja rozwiązania}{4}{}%
+\contentsline {subsection}{\numberline {1.3.2\relax .\enspace }Metoda symboliczna}{4}{}%
+\contentsline {subsection}{\numberline {1.3.3\relax .\enspace }Metoda numeryczna}{4}{}%
+\contentsline {section}{\numberline {1.4\relax .\enspace }Zadanie 3 - regulator}{4}{}%
+\contentsline {subsection}{\numberline {1.4.1\relax .\enspace }Wyznaczenie biegunów regulatora}{4}{}%
+\contentsline {section}{\numberline {1.5\relax .\enspace }Zadanie 4 - obserwator}{7}{}%
+\contentsline {section}{\numberline {1.6\relax .\enspace }Zadanie 5 - ocena jakości regulacji}{8}{}%
+\contentsline {section}{\numberline {1.7\relax .\enspace }Zadanie 6 - regulator z obserwatorem}{11}{}%

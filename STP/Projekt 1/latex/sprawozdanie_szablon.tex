@@ -1,0 +1,544 @@
+\documentclass[a4paper,titlepage,11pt,floatssmall]{mwrep}
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage[OT1]{fontenc}
+\usepackage{polski}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc,decorations.markings,math,arrows.meta}
+\usepackage{rotating}
+\usepackage[percent]{overpic}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{listings}
+\usepackage{matlab-prettifier}
+\usepackage{enumitem,amssymb}
+\definecolor{szary}{rgb}{0.95,0.95,0.95}
+\usepackage{siunitx}
+\sisetup{detect-weight,exponent-product=\cdot,output-decimal-marker={,},per-mode=symbol,range-phrase={-},range-units=single}
+
+%konfiguracje pakietu listings
+\lstset{
+  literate={ą}{{\k a}}1
+           {Ą}{{\k A}}1
+           {ż}{{\. z}}1
+           {Ż}{{\. Z}}1
+           {ź}{{\' z}}1
+           {Ź}{{\' Z}}1
+           {ć}{{\' c}}1
+           {Ć}{{\' C}}1
+           {ę}{{\k e}}1
+           {Ę}{{\k E}}1
+           {ó}{{\' o}}1
+           {Ó}{{\' O}}1
+           {ń}{{\' n}}1
+           {Ń}{{\' N}}1
+           {ś}{{\' s}}1
+           {Ś}{{\' S}}1
+           {ł}{{\l}}1
+           {Ł}{{\L}}1
+}
+\lstset{
+	backgroundcolor=\color{szary},
+	frame=single,
+	breaklines=true,
+}
+\lstdefinestyle{customlatex}{
+	basicstyle=\footnotesize\ttfamily,
+	%basicstyle=\small\ttfamily,
+}
+\lstdefinestyle{customc}{
+	breaklines=true,
+	frame=tb,
+	language=C,
+	xleftmargin=0pt,
+	showstringspaces=false,
+	basicstyle=\small\ttfamily,
+	keywordstyle=\bfseries\color{green!40!black},
+	commentstyle=\itshape\color{purple!40!black},
+	identifierstyle=\color{blue},
+	stringstyle=\color{orange},
+}
+\lstdefinestyle{custommatlab}{
+	captionpos=t,
+	breaklines=true,
+	frame=tb,
+	xleftmargin=0pt,
+	language=matlab,
+	showstringspaces=false,
+	basicstyle=\small\ttfamily,
+	%basicstyle=\scriptsize\ttfamily,
+	keywordstyle=\bfseries\color{green!40!black},
+	commentstyle=\itshape\color{purple!40!black},
+	identifierstyle=\color{blue},
+	stringstyle=\color{orange},
+}
+\lstdefinestyle{custompython}{
+	captionpos=t,
+	breaklines=true,
+	frame=tb,
+	xleftmargin=0pt,
+	language=python,
+	showstringspaces=false,
+	basicstyle=\small\ttfamily,	
+	keywordstyle=\bfseries\color{green!40!black},
+	commentstyle=\itshape\color{purple!40!black},
+	identifierstyle=\color{blue},
+	stringstyle=\color{orange},
+}
+
+%wymiar tekstu (bez żywej paginy)
+\textwidth 160mm \textheight 247mm
+
+\def\figurename{Rys.}
+\def\tablename{Tab.}
+
+%konfiguracja liczby pływających elementów
+\setcounter{topnumber}{0}%2
+\setcounter{bottomnumber}{3}%1
+\setcounter{totalnumber}{5}%3
+\renewcommand{\textfraction}{0.01}%0.2
+\renewcommand{\topfraction}{0.95}%0.7
+\renewcommand{\bottomfraction}{0.95}%0.3
+\renewcommand{\floatpagefraction}{0.35}%0.5
+
+\begin{document}
+\frenchspacing
+\pagestyle{uheadings}
+
+%strona tytułowa
+\title{\bf Sprawozdanie z projektu nr 1}
+\author{Karol Bonat}
+\date{2026}
+
+\makeatletter
+\renewcommand{\maketitle}{\begin{titlepage}
+\begin{center}{\LARGE {\bf
+Wydział Elektroniki i Technik Informacyjnych}}\\
+\vspace{0.4cm}
+{\LARGE {\bf Politechnika Warszawska}}\\
+\vspace{0.3cm}
+\end{center}
+\vspace{5cm}
+\begin{center}
+{\bf \LARGE Sterowanie Procesami \vskip 0.1cm}
+\end{center}
+\vspace{1cm}
+\begin{center}
+{\bf \LARGE \@title \vskip 0.1cm}
+\end{center}
+\vspace{2cm}
+\begin{center}
+{\bf \Large \@author \par}
+\end{center}
+\vspace*{\stretch{6}}
+\begin{center}
+\bf{\large{Warszawa, \@date\vskip 0.1cm}}
+\end{center}
+\end{titlepage}
+}
+\makeatother
+
+\maketitle
+
+\tableofcontents
+% \input{wstep}
+% \input{zasady_ogolne}
+% \input{wzory}
+% \input{tabele}
+% \input{rysunki}
+% \input{listingi}
+% \input{literatura}
+
+\chapter{Zadania Obowiązkowe}
+
+\section{Wstęp}
+W ramach projektu nr 1 analizowany jest proces ciągły o transmitancji:
+\begin{equation}
+    G(s) = \frac{s+\frac{3}{2}}{\left(s+3\right)\,\left(s+4\right)\,\left(s-\frac{3}{2}\right)\,\left(s+5\right)}
+    \label{G}
+\end{equation}
+
+Który możemy przedstawić w postaci wielomianu:
+
+\begin{equation}
+	G(s) = \frac{s+\frac{3}{2}}{s^4 +\frac{21\,s^3 }{2}+29\,s^2 -\frac{21\,s}{2}-90} = \frac{s^{-3} + \frac{3}{2}s^{-4}}{1 + \frac{21}{2}s^{-1} + 29s^{-2} - \frac{21}{2}s^{-3} - 90s^{-4}}
+	\label{G1}
+\end{equation}
+
+\section{Zadanie 1}
+
+Transmitancji (\ref{G1}) odpowiada nieskończenie wiele reprezentacji stanu. Aby wyznaczyć jedną z nich należy wyznaczyć transmitancje $E(s)$ oraz $U(s)$, które dla reprezentacji:
+
+\begin{equation}
+	G(s) = \frac{b_{n-1}s^{-1} + b_{n-2}s^{-2} + \ldots + b_1 s^{1-n} + b_0^{-n}}{1 + a_{n-1}s^{-1} + a_{n-2}s^{-2} + \ldots + a_1 s^{1-n} + a_0 s^{-n}} 
+\end{equation}
+
+Jest definiowane jako:
+\begin{equation}
+	\left\{ \begin{array}{c}
+		E(s) = U(s) - E(s) \cdot (a_{n-1}s^{-1} + a_{n-2}s^{-2} + \ldots + a_1s^{-n+1} + a_0s^{-n}) \\
+		Y(s) = E(s) \cdot (b_{n-1}s^{-1} + b_{n-2}s^{-2} + \ldots + b_1s^{-n+1} + b_0s^{-n})
+	\end{array} \right.
+\end{equation}
+
+Które dla danej transmitancji (\ref{G1}) wynoszą:
+
+\begin{equation}
+	\left\{ \begin{array}{c}
+		E(s) = U(s) - E(s) \cdot \left(\frac{21}{2}s^{-1} + 29s^{-2} - \frac{21}{2}s^{-3} - 90s^{-4}\right) \\
+		Y(s) = E(s) \cdot \left(s^{-3} + \frac{3}{2}s^{-4}\right)
+	\end{array} \right.
+\end{equation}
+
+
+
+Z tych definicji można wyznaczyć model układu dynamicznego:
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5]{../res/Zad1.pdf}
+	\caption{Reprezentacja graficzna modelu}
+	\label{rys_Zad1}
+\end{figure}
+
+Z powyższego modelu nazywając zmienne od lewej ($x_{1}(t)$) do prawej ($x_{4}(t)$) otrzymujemy równanie:
+
+\begin{equation}
+	\left\{ \begin{array}{c}
+		\dot{x}_1(t) = - \frac{21 }{2} x_{1}(t) -29\,x_{2}(t) +\frac{21}{2} x_{3}(t) + 90\,x_{4}(t) \\
+		\dot{x}_2(t) = x_{1}(t) \\
+		\dot{x}_3(t) = x_{2}(t) \\
+		\dot{x}_4(t) = x_{3}(t) \\
+		y(t) = x_{3}(t) +\frac{3}{2}\,x_{4}(t)
+	\end{array}\right.
+	\label{Rozniczkowe}
+\end{equation}
+
+Lub w postaci macierzowej:
+
+\begin{equation}
+	\dot{x}(t) = A x(t) + B u(t)
+	y(t) = C x(t) + D u(t)
+	\label{Macierzowe}
+\end{equation}
+
+Gdzie:
+\begin{equation}
+	A = \begin{bmatrix}
+		-\frac{21}{2} & -29 & \frac{21}{2} & 90 \\
+		1 & 0 & 0 & 0 \\
+		0 & 1 & 0 & 0 \\
+		0 & 0 & 1 & 0
+	\end{bmatrix}, \quad
+	B = \begin{bmatrix}
+		1 \\ 0 \\ 0 \\ 0
+	\end{bmatrix}, \quad
+	C = \begin{bmatrix}
+		0 & 0 & 1 & \frac{3}{2}
+	\end{bmatrix}, \quad
+	D = [0]
+\end{equation}
+
+\section{Zadanie 2}
+
+\subsection{Weryfikacja rozwiązania}
+
+\subsection{Metoda symboliczna}
+Aby sprawdzić poprawność rozwiązania, należy wyznaczyć transmitancję dla otrzymanej reprezentacji stanu. W tym celu należy skorzystać z następującego wzoru:
+\begin{equation}
+	G(s) = C \cdot (sI - A)^{-1} \cdot B + D
+\end{equation}
+
+Do weryfikacji rozwiązania użyto poniższego skryptu w Matlab:
+\begin{lstlisting}[style=custommatlab]
+A = [-21/2 -29 21/2 90; 1 0 0 0; 0 1 0 0; 0 0 1 0]
+B = [1; 0; 0; 0]
+C = [0 0 1 3/2]
+D = [0]
+
+G2 = simplify(C * (eye(4, 4) * s - A)^-1 * B + D);
+\end{lstlisting}
+Który zwraca wynik jednoznacznie równy transmitancji (\ref{G1}):
+\begin{equation}
+	G(s) = \frac{2\,s+3}{2\,s^4 +21\,s^3 +58\,s^2 -21\,s-180}
+	\label{G2}
+\end{equation}
+
+\subsection{Metoda numeryczna}
+Aby sprawdzić poprawność rozwiązania, można również wyznaczyć transmitancję za pomocą funckji $tf2ss$:
+\begin{lstlisting}[style=custommatlab]
+[LICZNIK, MIANOWNIK] = ss2tf(A, B, C, D)
+\end{lstlisting}
+Który również zwraca wynik jednoznacznie równy transmitancji (\ref{G1}), w formie wektorowej:
+
+\begin{equation}
+	\left\{
+	\begin{array}{c}
+		G(s) = \frac{L \cdot P(s)}{M \cdot P(s) } \\
+		L = \begin{bmatrix} 0 & 0 & 0 & 1 & 1.5 \end{bmatrix} \\
+		M = \begin{bmatrix} 1 & 10.5 & 29 & -10.5 & -90 \end{bmatrix} \\
+		P(s) = \begin{bmatrix} s^4 & s^3 & s^2 & s & 1 \end{bmatrix}^{T}
+	\end{array}
+	\right.
+\end{equation}
+		
+\section{Zadanie 3 - regulator}
+\subsection{Wyznaczenie biegunów regulatora}
+
+W tym zadaniu regulator posiada jeden biegun poczwórny.
+Aby go wyznaczyć można skorzystać z polecenia $acker$:
+\begin{lstlisting}[style=custommatlab]
+K = acker(A, B, [s_b, s_b, s_b, s_b])
+\end{lstlisting}
+Który zwraca, względem biegunów regulatora $s_b$, wektor wzmocnień:
+\begin{equation}
+	\begin{array}{c}
+		K_{-0.5} = \begin{bmatrix} -8.5 & -27.5 & 11.0 & 90.0625 \end{bmatrix} \\
+		K_{-1} = \begin{bmatrix} -6.5 & -23 & 14.5 & 91 \end{bmatrix} \\
+		K_{-2} = \begin{bmatrix} -2.5 & -5 & 42.5 & 106 \end{bmatrix} \\
+		K_{-10} = \begin{bmatrix} 0.0029 & 0.0571 & 0.4011 & 1.0090 \end{bmatrix} 
+	\end{array}
+	\label{K}
+\end{equation}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad3_x1.pdf}
+	\caption{Zależność x1 względem czasu dla różnych biegunów regulatora}
+	\label{rys_Zad3}
+\end{figure}
+Wszystkie bieguny regulatora zapewniają stabilność układu, oraz mniej więcej ten sam czas ustalania $x_1$.
+Jednak dla biegunów regulatora położonych dalej osi OY, $x_1$ osiąga większe wartości maksymalne oraz większe skoki, co jest niepożądane. 
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad3_x2.pdf}
+	\caption{Zależność x2 względem czasu dla różnych biegunów regulatora}
+	\label{rys_Zad3}
+\end{figure}
+
+Dla $x_2$, tak samo jak dla $x_1$ bieguny regulatora położone dalej osi OY, powodują większe wartości maksymalne oraz większe skoki.
+Jednak dla biegunów regulatora położonych bliżej osi OY, $x_2$ ma dłuższy czas ustalania, co jest również niepożądane.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad3_x3.pdf}
+	\caption{Zależność x3 względem czasu dla różnych biegunów regulatora}
+	\label{rys_Zad3}
+\end{figure}
+
+Dla $x_3$, wszystkie bieguny regulacji powodują podobne wartości maksymaln, choć te dalej osi OY powodują większe skoki. 
+Dla biegunów bliżej osi OY czas ustalania jest dłuższy.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad3_x4.pdf}
+	\caption{Zależność x4 względem czasu dla różnych biegunów regulatora}
+	\label{rys_Zad3}
+\end{figure}
+Dla $x_4$, wszystkie bieguny regulacji powodują podobne wartości maksymalne oraz skoki.
+Dla biegunów bliżej osi OY czas ustalania jest dłuższy.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad3_u.pdf}
+	\caption{Zależność u względem czasu dla różnych biegunów regulatora}
+	\label{rys_Zad3}
+\end{figure}
+Dla $u$, bieguny dalej osi $OY$ powodują o rząd wielkości większe wartości maksymalne jak dla reszty.
+Dla biegunów bliżej osi OY, czas ustalania jest dłuższy, ale wartości maksymalne są dużo mniejsze, co jest pożądane.
+
+Podsumowując, bieguny regulatora położone bliżej osi OY powodują mniejsze wartości maksymalne, ale dłuższy czas ustalania, natomiast bieguny dalej osi OY powodują większe wartości maksymalne i skoki sygnałów sterowania i pierwszych zmiennych stanu. Zmienne $x_3$ i $x_4$ nie skaczą tak bardzo, ponieważ wielokrotnie całkują sygnał sterowania.
+W dalszej części projektu, dla regulatora o poczwórnym biegunie, zostanie wybrany biegun regulatora $s_b = -2$, ponieważ zapewnia on kompromis pomiędzy czasem ustalania, a wartościami maksymalnymi sygnałów sterowania i zmiennych stanu.
+
+\section{Zadanie 4 - obserwator}
+Aby obliczyć równania obserwatora o poczwórnym biegunie $s_o$, należy rozwiązać następujące równania:
+\begin{equation}
+	\left\{
+	\begin{array}{c}
+		det(sI - A + LC) = 0 \\
+		(s-s_o)^4 = 0
+	\end{array}
+	\right.
+\end{equation}
+Które sprowadza się do:
+\begin{equation}
+	\begin{array}{c}
+		s = s_o \\
+		det \left(\begin{array}{cccc}
+s+\frac{21}{2} & 29 & l_1 -\frac{21}{2} & \frac{3\,l_1 }{2}-90\\
+-1 & s & l_2  & \frac{3\,l_2 }{2}\\
+0 & -1 & l_3 +s & \frac{3\,l_3 }{2}\\
+0 & 0 & l_4 -1 & \frac{3\,l_4 }{2}+s
+\end{array}\right) = 0
+	\end{array}
+\end{equation}
+Ponieważ rozwiązanie tego równania symbolicznie jest trudne, można skorzystać z polecenia $acker$:
+\begin{lstlisting}[style=custommatlab]
+s_o = -2;
+l = acker(A', C', [s_o, s_o, s_o, s_o])
+\end{lstlisting}
+
+
+\begin{equation}
+	L = \begin{bmatrix}
+		-149,00 & 27,25 & -4,002 & 1,0016
+	\end{bmatrix}
+\end{equation}
+
+Obserwator ma następującą postać:
+\begin{equation}
+	\left\{
+	\begin{array}{c}
+		\dot{\hat{x}} = A\hat{x} + Bu + L(y - C\hat{x}) \\
+		\hat{x}(0) = \hat{x}_0
+	\end{array}
+	\right.
+\end{equation}
+W simulink'u, struktura obserwatora wygląda następująco:
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5]{../res/zad4.pdf}
+	\caption{Struktura obserwatora}
+	\label{rys_Zad4}
+\end{figure}
+
+\section{Zadanie 5 - ocena jakości regulacji}
+
+Aby ocenić jakość regulacji, korzystam z układu regulacji z zadania 3, na bieżąco porównując zmienne stany z ich estymacjami.
+Poniższy schemat przedstawia strukturę układu regulacji z obserwatorem:
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5]{../res/zad5.pdf}
+	\caption{Struktura układu regulacji z obserwatorem}
+	\label{rys_Zad5}
+\end{figure}
+
+Poniższe wykresy przedstawiają wartość bezwzględnej różnicy między zmiennymi stanu, a ich estymacjami, dla różnych biegunów obesrwatora:
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad5_x1.pdf}
+	\caption{Zależność bezwzględnej różnicy $\hat{x1}$  względem czasu dla różnych biegunów obserwatora}
+	\label{rys_Zad5_1}
+\end{figure}
+Dla $\hat{x_4} $, bieguny obserwatora położone bliżej osi OY powodują dłuższy czas ustalania - początkowo estymacja $\hat{x_2} $ odbiega od rzeczywistej wartości i dopiero po pewnym czasie zaczyna się do niej zbliżać.
+Dla biegunów obserwatora położonych dalej osi OY, $x_1$ szybko zbiega do wartości rzeczywistej, chociaż dla tych najbardziej oddalonych widać niewielkie (względem tych średnio oddalonych od osi OY).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad5_x2.pdf}
+	\caption{Zależność bezwzględnej różnicy $\hat{x2}$  względem czasu dla różnych biegunów obserwatora}
+	\label{rys_Zad5_2}
+\end{figure}
+Dla $\hat{x_4} $, biegun $s_o = -2$ tak samo długo odbiega od rzeczywistej wartości jak dla $x_1$, chociaż błąd osiąga mniejszą wartość maksymalną.
+Dla biegunów obserwatora położonych dalej osi OY, $\hat{x_2} $ szybko zbiega do wartości rzeczywistej, widać duże fluktuacje dla biegunów położonych dalej osi OY.
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad5_x3.pdf}
+	\caption{Zależność bezwzględnej różnicy $\hat{x3}$  względem czasu dla różnych biegunów obserwatora}
+	\label{rys_Zad5_3}
+\end{figure}
+Dla $\hat{x_4} $, bieguny obserwatora położone bliżej osi OY dalej powodują długi czas ustalania, chociaż błąd osiąga jeszcze mniejszą wartość maksymalną niż dla $\hat{x_2} $ i $\hat{x_2} $.
+Dla biegunów obserwatora położonych dalej osi OY, widać trochę mniejsze fluktuacje niż dla $\hat{x_2} $, ale $\hat{x_2} $ również szybko zbiega do wartości rzeczywistej.
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad5_x4.pdf}
+	\caption{Zależność bezwzględnej różnicy $\hat{x4}$  względem czasu dla różnych biegunów obserwatora}
+	\label{rys_Zad5_4}
+\end{figure}
+Dla $\hat{x_4} $, bieguny blisko osi OY nie powodują już tak dużego czasu ustalania.
+Dalej widać natomiast fluktuacje dla biegunów obserwatora położonych dalej osi OY, chociaż $\hat{x_4} $ również szybko zbiega do wartości rzeczywistej.
+
+Do oceny jakości regulacji, można również użyć wskaźnika jakości regulacji:
+
+\begin{lstlisting}[style=custommatlab]
+J0 = 0;
+for xi=[x1_plots(i)  x2_plots(i)  x3_plots(i)  x4_plots(i)]
+	J0 = J0 + trapz(xi.Time, xi.Data, 1);
+end;
+\end{lstlisting}
+
+Z powyższego skryptu otrzymujemy następujące wyniki:
+\begin{equation}
+	\begin{array}{c}
+		J_{0}\left(-2\right)=229.9706 \\
+		J_{0}\left(-4\right)=13.1456 \\
+		J_{0}\left(-8\right)=10.2212 \\
+		J_{0}\left(-14\right)=15.2916
+	\end{array}
+\end{equation}
+
+Podsumowując, bieguny obserwatora położone bliżej osi OY powodują mniejszą wartość maksymalną błędu estymacji, ale dłuższy czas ustalania, natomiast bieguny dalej osi OY odwrotnie.
+Jest to spowodowane tym, że bieguny obserwatora położone bliżej osi $OY$ powodują mniejsze wartości wzmocnień $L$, czyil obserwator estymuje zmienne stanu głównie na podstawie wejścia i modelu obiektu, a nie na podstawie pomiaru wyjścia.
+Dla dużych wartości wzmocnień $L$, czyli dla biegunów obserwatora położonych dalej osi OY, obserwator estymuje zmienne stanu głównie na podstawie pomiaru wyjścia, co powoduje szybsze zbieganie do wartości rzeczywistej, ale ze względu na obecność impedancji w obiekcie, powoduje również większe fluktuacje.
+Dla tego zadania, najlepszy znaleziony biegun obserwatora znajduje się w $s_o = -8$.
+\section{Zadanie 6 - regulator z obserwatorem}
+
+Zmienne estymowane przez obserwator mozna następnie użyć do sterowania regulatorem.
+Schemat blokowy takiego układu wygląda następująco:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5]{../res/zad6.pdf}
+	\caption{Schemat układu regulacji z obserwatorem w torze regulacji}
+	\label{rys_Zad5_4}
+\end{figure}
+
+Odpowiedzi tego układu dla warunków początkowych:
+\begin{enumerate}
+	\item $\hat{x_0} = \begin{bmatrix} 0 & 0 & 0 & 0	\end{bmatrix}$
+	\item $\hat{x_0} = \begin{bmatrix} 10 & -10 & 20 & -20	\end{bmatrix}$
+\end{enumerate}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad6_x1.pdf}
+	\caption{Zależność zmiennej $x_1$ od czasu dla różnych warunków początkowych obserwatora}
+	\label{rys_Zad6_1}
+\end{figure}
+Zmienna $x_1$ dłużej ustala się dla niezerowego warunku początkowego niż dla zerowego warunku początkowego.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad6_x2.pdf}
+	\caption{Zależność zmiennej $x_2$ od czasu dla różnych warunków początkowych obserwatora}
+	\label{rys_Zad6_2}
+\end{figure}
+Zmienna $x_2$ dłużej ustala się dla niezerowego warunku początkowego oraz osiąga większe wartości niż dla zerowego warunku początkowego.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad6_x3.pdf}
+	\caption{Zależność zmiennej $x_3$ od czasu dla różnych warunków początkowych obserwatora}
+	\label{rys_Zad6_3}
+\end{figure}
+Tak samo jak dla $x_2$.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad6_x4.pdf}
+	\caption{Zależność zmiennej $x_4$ od czasu dla różnych warunków początkowych obserwatora}
+	\label{rys_Zad6_4}
+\end{figure}
+Tak samo jak dla $x_3$.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=1]{../res/zad6_u.pdf}
+	\caption{Zależność sterowania $u$ od czasu dla różnych warunków początkowych obserwatora}
+	\label{rys_Zad6_5}
+\end{figure}
+Dla warunku podczątkowego $\hat{x}_0$ dalej od własciwego $x_0$, sterowanie $u$ przyjmuje o wiele większe wartości, ponieważ reguilator próbuje gwałtowniej nadrobić błąd.
+
+
+
+\end{document}
+

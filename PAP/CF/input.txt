@@ -1,0 +1,12 @@
+[submodule "Wyklady-Archiwum"]
+	path = Wyklady-Archiwum
+	url = git@github.com:kartof0nix/Wyklady-Archiwum.git
+[submodule "Obsidian-Organisation"]
+	path = Obsidian-Organisation
+	url = github.com:kartof0nix/Obsidian-Organisation.git
+[submodule "MODI/modi"]
+	path = MODI/modi
+	url = https://kbonat:glpat-_qGa2ycMkoPtDMcPqipNNm86MQp1OjVzOAk.01.0z1gldggb@gitlab-stud.elka.pw.edu.pl/kbonat/modi
+[submodule "PAP/pap-sari"]
+	path = PAP/pap-sari
+	url = https://kbonat:glpat-_qGa2ycMkoPtDMcPqipNNm86MQp1OjVzOAk.01.0z1gldggb@gitlab-stud.elka.pw.edu.pl/air/pap-sari

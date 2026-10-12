@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "paths": {
+            // add ./src from baseUrl
+            "@app/*": ["./src/*"],
+            "@css/*": ["./src/css/*"],
+            "@components/*": ["./src/components/*"],
+        }
+    }
+}

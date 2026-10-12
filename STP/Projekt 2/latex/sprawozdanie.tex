@@ -1,0 +1,520 @@
+\documentclass[a4paper,titlepage,11pt,floatssmall]{mwrep}
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage[OT1]{fontenc}
+\usepackage{polski}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc,decorations.markings,math,arrows.meta}
+\usepackage{rotating}
+\usepackage[percent]{overpic}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{listings}
+\usepackage{matlab-prettifier}
+\usepackage{enumitem,amssymb}
+\definecolor{szary}{rgb}{0.95,0.95,0.95}
+\usepackage{siunitx}
+\sisetup{detect-weight,exponent-product=\cdot,output-decimal-marker={,},per-mode=symbol,range-phrase={-},range-units=single}
+
+%konfiguracje pakietu listings
+\lstset{
+  literate={ą}{{\k a}}1
+           {Ą}{{\k A}}1
+           {ż}{{\. z}}1
+           {Ż}{{\. Z}}1
+           {ź}{{\' z}}1
+           {Ź}{{\' Z}}1
+           {ć}{{\' c}}1
+           {Ć}{{\' C}}1
+           {ę}{{\k e}}1
+           {Ę}{{\k E}}1
+           {ó}{{\' o}}1
+           {Ó}{{\' O}}1
+           {ń}{{\' n}}1
+           {Ń}{{\' N}}1
+           {ś}{{\' s}}1
+           {Ś}{{\' S}}1
+           {ł}{{\l}}1
+           {Ł}{{\L}}1
+}
+\lstset{
+	backgroundcolor=\color{szary},
+	frame=single,
+	breaklines=true,
+}
+\lstdefinestyle{customlatex}{
+	basicstyle=\footnotesize\ttfamily,
+	%basicstyle=\small\ttfamily,
+}
+\lstdefinestyle{customc}{
+	breaklines=true,
+	frame=tb,
+	language=C,
+	xleftmargin=0pt,
+	showstringspaces=false,
+	basicstyle=\small\ttfamily,
+	keywordstyle=\bfseries\color{green!40!black},
+	commentstyle=\itshape\color{purple!40!black},
+	identifierstyle=\color{blue},
+	stringstyle=\color{orange},
+}
+\lstdefinestyle{custommatlab}{
+	captionpos=t,
+	breaklines=true,
+	frame=tb,
+	xleftmargin=0pt,
+	language=matlab,
+	showstringspaces=false,
+	basicstyle=\small\ttfamily,
+	%basicstyle=\scriptsize\ttfamily,
+	keywordstyle=\bfseries\color{green!40!black},
+	commentstyle=\itshape\color{purple!40!black},
+	identifierstyle=\color{blue},
+	stringstyle=\color{orange},
+}
+\lstdefinestyle{custompython}{
+	captionpos=t,
+	breaklines=true,
+	frame=tb,
+	xleftmargin=0pt,
+	language=python,
+	showstringspaces=false,
+	basicstyle=\small\ttfamily,	
+	keywordstyle=\bfseries\color{green!40!black},
+	commentstyle=\itshape\color{purple!40!black},
+	identifierstyle=\color{blue},
+	stringstyle=\color{orange},
+}
+
+%wymiar tekstu (bez żywej paginy)
+\textwidth 160mm \textheight 247mm
+
+\def\figurename{Rys.}
+\def\tablename{Tab.}
+
+%konfiguracja liczby pływających elementów
+\setcounter{topnumber}{0}%2
+\setcounter{bottomnumber}{3}%1
+\setcounter{totalnumber}{5}%3
+\renewcommand{\textfraction}{0.01}%0.2
+\renewcommand{\topfraction}{0.95}%0.7
+\renewcommand{\bottomfraction}{0.95}%0.3
+\renewcommand{\floatpagefraction}{0.35}%0.5
+
+\begin{document}
+\frenchspacing
+\pagestyle{uheadings}
+
+%strona tytułowa
+\title{\bf Sprawozdanie z projektu nr 2}
+\author{Karol Bonat}
+\date{2026}
+
+\makeatletter
+\renewcommand{\maketitle}{\begin{titlepage}
+\begin{center}{\LARGE {\bf
+Wydział Elektroniki i Technik Informacyjnych}}\\
+\vspace{0.4cm}
+{\LARGE {\bf Politechnika Warszawska}}\\
+\vspace{0.3cm}
+\end{center}
+\vspace{5cm}
+\begin{center}
+{\bf \LARGE Sterowanie Procesami \vskip 0.1cm}
+\end{center}
+\vspace{1cm}
+\begin{center}
+{\bf \LARGE \@title \vskip 0.1cm}
+\end{center}
+\vspace{2cm}
+\begin{center}
+{\bf \Large \@author \par}
+\end{center}
+\vspace*{\stretch{6}}
+\begin{center}
+\bf{\large{Warszawa, \@date\vskip 0.1cm}}
+\end{center}
+\end{titlepage}
+}
+\makeatother
+
+\maketitle
+
+\tableofcontents
+% \input{wstep}
+% \input{zasady_ogolne}
+% \input{wzory}
+% \input{tabele}
+% \input{rysunki}
+% \input{listingi}
+% \input{literatura}
+
+\chapter{Zadania Obowiązkowe}
+
+\section{Wstęp}
+W ramach projektu nr 1 analizowany jest proces ciągły o transmitancji:
+
+\begin{equation}
+	G(s) = e^{-T_o s} \cdot \frac{K_o }{{\left(T_1 \,s+1\right)}\,{\left(T_2 \,s+1\right)}}
+    \label{G}
+\end{equation}
+
+Z danymi $K_o=3.8, T_o=5, T_1=1.66, T_2=5.47 T_p = 0.5$.
+
+\section{Wyznaczenie transmitancji dyskretnej}
+
+Transmitację dyskretną, stosując ekstrapolator zerowego rzędu, można wyznaczyć na dwa sposoby - ręcznie rozwiązując układ równań, lub za pomocą matlab symbolic toolbox.
+Ważne jest aby w obu przypdakach przepisać "ręcznie" człon opóźniający - $Z(e^{-Ts}) = z^{-T/T_p}$.
+W tym przypadku człon ten opóźnia o $T_o = 5$, stąd człon opóźnienia dyskretnego wynosi $z^{-\frac{5}{0.5}} = z^{-10}$
+
+
+\subsection{Ręczne wyznaczenie transmitancji dyskretnej}
+
+Należy rozpisać transmitancję jako sumę ułamków prostuch rozwiązując rozwiązać równanie
+$$\forall s :\, \frac{K_o }{{\left(T_1 \,s+1\right)}\,{\left(T_2 \,s+1\right)}} = \frac{A}{T_1 s + 1} + \frac{B}{T_2 s + 1}$$
+Czyli
+
+$$\forall s :\, A T_2 s + A + B T_1 s + B = K_o $$
+Skąd otrzymujemy układ równań
+$$ \left\{ \begin{array}{c}
+A T_2 + B T_1 = 0 \\
+A + B = K_o
+\end{array} \right.$$
+
+Co można przekształcić do 
+$$ \left\{ \begin{array}{c}
+B (T_1-T_2) = -T_2 K_o \\
+\end{array} \right.$$
+Co daje rozwiązanie
+$$ \left\{ \begin{array}{c}
+B = \frac{-T_2 K_o}{T_1 - T_2} \\
+A = K_o  \frac{T_2 K_o}{T_1 - T_2} = \frac{T_1 K_o}{T_1 - T_2}
+\end{array} \right.$$
+
+Stąd otrzymujemy transmitancję dyskretną w postaci:
+
+$$ z^{-10} \cdot \frac{K_o}{T_1 - T_2} \cdot \left(\frac{T_2 \,{\left({\mathrm{e}}^{-\frac{T_p }{T_2 }} -1\right)}}{{\left(z-{\mathrm{e}}^{-\frac{T_p }{T_2 }} \right)}}-\frac{T_1 \,{\left({\mathrm{e}}^{-\frac{T_p }{T_1 }} -1\right)}}{{\left(z-{\mathrm{e}}^{-\frac{T_p }{T_1 }} \right)}} \right)$$
+
+\subsection{Wyznaczenie transmitancji dyskretnej za pomocą Matlab}
+Można też wyznaczyć transmitancję dyskretną za pomocą Matlab symbolic toolbox, za pomocą poniższego kodu:
+
+\begin{lstlisting}[style=custommatlab]
+syms K_o T_o T_1 T_2 s z T_p t n;
+G_1 = (K_o ) / ((T_1 * s + 1) * (T_2 * s + 1));
+% Ponieważ matlab zakłada czas próbkowania 1, trzeba przeskalować: 
+% t := n*T_p czyli i-ta próbka (n) odpowiada czasowi i*T_p 
+Gt = subs(ilaplace(G_1 / s), t, n*T_p);
+Gz = simplify(ztrans(Gt, n, z) * (z-1) /z)
+\end{lstlisting}
+
+Co zwraca poniższy wynik (po skróceniu $z$)
+
+$${{\left(\frac{K_o}{z-1}-\frac{K_o \,T_1}{{\left(z-{\mathrm{e}}^{-\frac{T_p }{T_1 }} \right)}\,{\left(T_1 -T_2 \right)}}+\frac{K_o \,T_2}{{\left(z-{\mathrm{e}}^{-\frac{T_p }{T_2 }} \right)}\,{\left(T_1 -T_2 \right)}}\right)}}$$
+
+Czyli po uwzględnieniu człony opóźniającego:
+
+$$G(z) = z^{-10} * {{\left(\frac{K_o}{z-1}-\frac{K_o \,T_1}{{\left(z-{\mathrm{e}}^{-\frac{T_p }{T_1 }} \right)}\,{\left(T_1 -T_2 \right)}}+\frac{K_o \,T_2}{{\left(z-{\mathrm{e}}^{-\frac{T_p }{T_2 }} \right)}\,{\left(T_1 -T_2 \right)}}\right)}}$$
+
+Można pokazać, że te dwie formy są równoważne.
+
+Podstawiając już w symbolic toolbox stałe otrzymujemy transmitancję:
+
+$$
+G(z) = z^{-10} \frac{129.7\,z+113.8}{2821.0\,z^2 -4662.0\,z+1905.0} = \frac{129.7\,z^{-9}+113.8\,z^{-10}}{2821.0\,z^2 -4662.0\,z+1905.0} 
+$$
+
+\section{Zadanie 2 - równanie różnicowe}
+
+Aby obliczyć równanie różnicowe należy rozwiązać równanie
+\begin{equation}
+	\frac{Y(z)}{U(z)} =  \frac{129.7\,z^{-9}+113.8\,z^{-10}}{2821.0\,z^2 -4662.0\,z+1905.0}
+	\label{roz_1}
+\end{equation}
+
+
+
+Stąd:
+\begin{equation}
+	{U(z)}  ({129.7\,z^{-11}+113.8\,z^{-12}}) = Y(z) ({2821.0 - 4662.0\,z^{-1}+1905.0\,z^{-2}}) \\
+	\label{roz_2}
+\end{equation}
+
+\begin{equation}
+	2821 y(k) = {129.7\,u(k-11)+113.8\,u(k-12)} + 4662.0\,y(k-1)-1905.0\,y({k-2}) \\
+	\label{roz_3}
+\end{equation}
+
+\begin{equation}
+	y(k) = 0.01053\,u\left(k-11\right)+0.04034\,u\left(k-12\right)+1.653\,y\left(k-1\right)-0.6753\,y\left(k-2\right)
+	\label{roz_4}
+\end{equation}
+
+\section{Zadanie 3 - ciągły regulator PID}
+Obiekt zadany w poleceniu jest niestabilny - w pętli zamkniętej z członem proporcjonalnym, niezależnie od wzmocnienia, błąd zawsze dąży do nieskończoności.
+Stąd, przeprowadzenie eksperymentu Zigglera-Nicholsa jest niemożliwe, więc wyznaczam parametry za pomocą charakterystyki Bode'go.
+Istotne jest zasymulowanie obiektu dyskretnego w eksperymencie Ziggler'a Nichols'a, ponieważ dyskretne przybliżenie obiektu ma inną charakterystykę niż obiekt ciągły.
+Można to zrobić za pomocą poniższego kodu w Matlabie:
+
+\begin{lstlisting}[style=custommatlab]
+G = subs(G, [K_o T_o, T_p, T_1, T_2], [3.8 5 0.5 1.66 5.47])
+[num_z, den_z] = numden(simplifyFraction(G * z^-10));
+num_d = double(sym2poly(num_z));
+den_d = double(sym2poly(den_z));
+Gd = tf(num_d, den_d, 0.5); 
+[Gm_abs, Pm, Wcg, Wcp] = margin(Gd)
+margin(Gd)
+\end{lstlisting}
+Co generuje poniższy wykres:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/Bode.pdf}
+	\caption{Charakterystyka Bode'go układu otwartego}
+	\label{rys_Bode}
+\end{figure}
+
+Na podstawie charakterystyki Bode'go możemy wyznaczyc parametry do regulatora - czas oscylacji to odwrotność częstotliwośći, dla której przesunięcie fazowe wynosi $-180\deg$, a wzmocnienie krytyczne to odwrotność odpowiadającego mu wzmocnienia.
+Stąd $T_{osc} = \frac{1}{0.663} = 1.508$, $K_kr = 10^\frac{-4.32}{20} = 0.608135$.
+Stąd, parametry regulatora PID, wyznaczone za pomocą Zigglera-Nicholsa to $K_p = 0.6 K_{kr} = 0.36488$, $T_i = 0.5 T_{osc} = 1.5625$, $T_d = 0.12 T_{osc} = 0.375$.
+Aby wyznaczyć parametry dyskretnego regulatora PID, należy skorzystać z wzorów widocznych w kodzie.
+Poniżej zamieszczony został kod w Matlabie, który pozwala na symulację działania regulatora PID w pętli zamkniętej.
+
+\begin{lstlisting}[style=custommatlab]
+% Parametry regulatora PID
+F_osc = 0.178; % Częstotliwość oscylacji
+Gm = 8.33;
+T_osc = 1 / F_osc;
+K_kr = 10^(Gm
+Kp = 0.6 * K_kr;
+Ti = 0.5 * T_osc;
+Td = 0.12 * T_osc;
+Tp = 0.5; % Czas próbkowania
+% Wyznaczenie parametrów dyskretnego regulatora PID
+r2 = Kp * Td / Tp;
+r1 = Kp * (Tp / (2 * Ti) - 2 * Td / Tp - 1);
+r0 = Kp * (1 + Tp / (2 * Ti) + Td / Tp);
+% Transmitancja regulatora PID
+
+\end{lstlisting}
+
+Wykres regulacji w pętli zamkniętej z tym regulatorem PID jest widoczny na poniższym rysunku:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/PID.pdf}
+	\caption{Regulacja w pętli zamkniętej z regulatorem PID}
+	\label{rys_PID}
+\end{figure}
+
+
+Regulator ten jest stabilny, ale jego działanie jest bardzo słabe - odpowiedź skokowa jest bardzo powolna, a sterowanie ma bardzo duże skoki, co jest niepożądane.
+
+\subsection{Zadanie 4 - Regulator DMC}
+
+\subsubsection{Odpowiedź skokowa}
+Projektowanie regulatora DMC zaczyna się od badania odpowiedzi skokowej, aby wyznaczyć wektror s.
+Poniżej zamieszczony został kod w Matlabie, który pozwala na wygenerowanie odpowiedzi skokowej obiektu dyskretnego, oraz wyznaczenie wektora s o zadanym horyzoncie dynamiki D.
+
+\begin{lstlisting}[style=custommatlab]
+s = zeros(1, D);
+    
+for i = 1:D
+	s(i) = obj.calc(1);
+end
+\end{lstlisting}
+
+Co generuje poniższy wykres:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/jump.pdf}
+	\caption{Odpowiedź skokowa obiektu dyskretnego}
+	\label{rys_step_response}
+\end{figure}
+
+Z wykresu widać że wartośc horyzontu dynamiki D powinna być większa niż 60, ponieważ odpowiedź skokowa nie zdążyła jeszcze ustabilizować się do tej wartości. Stąd, przyjmuję $D = 70$.
+
+Następnie została zaimplementowana klasa DMCRegulator która realizuje regulator DMC, przechowując historię sygnałów sterującch $u$.
+\begin{lstlisting}[style=custommatlab]
+function Y0 = calcY0(o, yk)
+	Y0 = ones(o.N, 1).* yk + o.Mp * o.du(end:-1:1)';
+end
+
+function u = calc(o,y_v)
+	arguments
+		o DMCRegulator
+		y_v (1, 2) double % (y, y_zad)
+	end
+	y = y_v(1, 1);
+	y_zad = y_v(1, 2);
+	Y_ZAD = ones(o.N, 1).* y_zad;
+
+	Y0 = o.calcY0(y);
+	dU = o.K * (Y_ZAD - Y0);
+	du_k = dU(1, 1);
+
+	dY = o.M * dU;
+
+	o.du = [o.du(2:end), du_k];
+	o.u  = [o.u(2:end), o.u(end) + du_k];
+	u = o.u(end);
+	
+end
+\end{lstlisting}
+
+\subsection{Zadanie 5 - Symulacja działania regulatora DMC}
+Poniżej zamieszczony został kod w Matlabie, który pozwala na symulację działania regulatora DMC w pętli zamkniętej, oraz wygenerowanie wykresu regulacji.
+\begin{lstlisting}[style=custommatlab]
+o = zTransmittance([zeros(1, 10) 0.04598 0.04034], [1.653 -0.6753]);
+s = jump_ans(o, D);
+T=round(70 * 1.5);
+
+o = zTransmittance([zeros(1, 10) 0.04598 0.04034], [1.653 -0.6753]);
+reg = DMCRegulator(s, N, Nu);
+
+y_v = zeros(1, T);
+u_v = zeros(1, T);
+
+y_zad = 1;
+
+for k = 2:T
+	u_v(k) = reg.calc([y_v(k-1) y_zad]); 
+	y_v(k) = o.calc(u_v(k));
+end
+\end{lstlisting}
+Następnie dobieram parametry regulatora DMC, aby uzyskać jak najlepszą regulację przy jak najmniejszych skokach sterowania i najmniejszej złości funkcji celu.
+
+\subsubsection{Podpunkt B - dobór horyzontu sterowania i horyzontu predykcji}
+Zaczynam od $\lambda = 1$, $D = N = N_u = 70$ i zmniejszam $N = N_u$, co daje poniższy wykres regulacji:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/zad5_a.pdf}
+	\caption{Regulacja z regulatorem DMC dla $\lambda = 1$, $D = N = N_u = \dots$}
+	\label{rys_DMC_70}
+\end{figure}
+
+
+Widać że dla horyzontu dynamiki $D=20$ regulacja jest bardzo dobra, a dla $D=15$ regulacja jest gorsza, ale nadal akceptowalna. 
+Dla $D=13$ regulacja jest już bardzo słaba, wchodzi w gasnące oscylacje.
+Stąd, przyjmuję $D = 70$, $N = N_u = 20$.
+\subsubsection{Podpunkt C - dobór horyzontu sterowania}
+Następnie dobieram długość horyzontu sterowania.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/zad5_b.pdf}
+	\caption{Regulacja z regulatorem DMC dla $\lambda = 1$, $D = 70$, $N = 15$, $N_u = \dots$}
+	\label{rys_DMC_20}
+\end{figure}
+
+
+Widać że $N_u$ nie ma większego wpływu na czas regulacji, ale im mniejszy $N_u$, tym mniejsze skoki sterowania i mniejsze przeregulowanie. Można to wyjaśnić tym, że algorytm o bardzo małym $N-u$ nie może poprawić regulacji w dalszych krokach, więc musi skupić się na poprawieniu regulacji w pierwszych krokach, co spowalnia regulację, ale zmniejsza skoki. Przyjmę $N_u = 5$.
+
+\subsubsection{Podpunkt D - dobór współczynnika kary}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/zad5_c.pdf}
+	\caption{Regulacja z regulatorem DMC dla $D = 70$, $N = 15$, $N_u = 5$, $\lambda = \dots$}
+	\label{rys_DMC_lambda}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/zad5_c2.pdf}
+	\caption{Sterowanie z regulatorem DMC dla $D = 70$, $N = 15$, $N_u = 5$, $\lambda = \dots$}
+	\label{rys_DMC_lambda2}
+\end{figure}
+Widać że im większe $\lambda$, tym mniejsze skoki sterowania, ale dłuższy czas regulacji. Im mniejsza $\lambda$, tym szybsza jest regulacja. Dla $\lambda = 0.01$ regulacja jest bardzo szybka, ale skoki sterowania są bardzo duże, co jest niepożądane. Dla $\lambda = 0.1$ regulacja jest nadal szybka, a skoki sterowania są znacznie mniejsze. Dla $\lambda = 1$ regulacja jest wolna, ale skoki sterowania są małe, a dla $\lambda = 5$ regulacja jest bardzo wolna, ale skoki sterowania są bardzo małe. Stąd, przyjmuję $\lambda = 0.1$.
+
+\subsection{Zadanie 6 - porównanie regulatorów PID i DMC}
+
+\subsubsection{Podpunkt A - porównanie regulacji}
+Regulator DMC jest znacznie lepszy od regulatora PID, ponieważ jest on w stanie lepiej radzić sobie z obiektem z dużą długością opóźnienia przewidując przyszłe zachowanie obiekt. Aby potwierdzić tę tezę, pioniżej zamieszczony został wykres regulacji w pętli zamkniętej z regulatorem PID i regulatorem DMC.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/zad6_a.pdf}
+	\caption{Porównanie wyjścia regulacji w pętli zamkniętej z regulatorem PID i regulatorem DMC}
+	\label{rys_porownanie}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/zad6_b.pdf}
+	\caption{Porównanie sterowania w pętli zamkniętej z regulatorem PID i regulatorem DMC}
+	\label{rys_porownanie_u}
+\end{figure}
+
+Widać że regulator DMC znacznie szybciej reguluje obiekt do wartości zadanej, a sterowanie jest znacznie bardziej płynne, bez dużych skoków, które występują w regulatorze PID.
+Regulator PID steruje obiekt dwoma dużymi skokami jako skutek dużego opóźnienia i reakcji na błąd, co powoduje duże przeregulowanie i długi czas regulacji. Regulator DMC jest w stanie przewidzieć przyszłe zachowanie obiektu i odpowiednio wcześniej zareagować, co pozwala na szybszą regulację i mniejsze skoki sterowania.
+\subsubsection{Podpunkt B - porównanie obszaru stabilności}
+
+Poniższy kod pozwala sprawdzić stabilność regulatora dla różnych parametrów obiektu metodą symulacji.
+
+\begin{lstlisting}[style=custommatlab]
+function res= isStable(object)
+arguments
+    object discreteObject
+end
+arguments(Output)
+    res logical
+end
+    T=200;
+    y_zad = [zeros(1, 20), ones(1, T-20)];
+    u=0;
+    y=0;
+    for i = 3:T
+        y = object.calc(y_zad(i));
+    end
+    %object.y_hist
+    %y_zad(end)
+    res = (abs(y - y_zad(end)) < 0.5); % Check if the output remains below a threshold for stability
+end
+function res = checkStable(reg, Gz_hand, k_i, t_i)
+    o = gen_obj(Gz_hand, k_i, t_i);
+    reg.clearHistory();
+    loop = ClosedLoop(reg, o);
+    res = isStable(loop);
+end
+
+function [k_kr,T_PR] =  checkStabeVector(Gz_hand, reg)
+    T_o_val = 5;
+    K_o_val = 3.8;
+    k_kr = zeros(1,11);
+    T_PR = 1:0.1:2;
+    
+    for i = 1:11
+        t_o_ = T_o_val *  T_PR(i);
+    
+        k_low = 1 * K_o_val;
+        k_high = 5*K_o_val;
+        while(k_high - k_low > 0.01)
+            k_i = (k_high + k_low) / 2;
+            if (checkStable(reg, Gz_hand, k_i, t_o_) && checkStable(reg, Gz_hand, (6*k_i+k_low)/7, t_o_) && checkStable(reg, Gz_hand, (k_i+k_low)/2, t_o_) )
+                k_low = k_i;
+            else
+                k_high = k_i;
+            end
+            %loop
+            %figure;
+            %plot(loop.y_hist);
+        end
+        k_kr(i) = k_high/K_o_val;
+    end
+end
+\end{lstlisting}
+Co generuje poniższy wykres:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{../res/zad6_c.pdf}
+	\caption{Obszar stabilności regulatora DMC i PID dla różnych parametrów obiektu}
+	\label{rys_stabilnosc}
+\end{figure}
+Widać że regulator DMC jest stabilny dla szerokiego zakresu wzmocnienia $K_o$ dla $T_o = T_o^{nom}$, ale im większe $T_o$, tym mniejszy jest maksymalny wzmocnienie $K_o$ dla którego regulator jest stabilny. 
+Regulator DMC dobrany w poprzednim zadaniu miał mocno ograniczone horyzonty, stąd jego obszar stabilności jest mniejszy niż regulatora DMC, któremu zwiększono horyzont predykcji $N = 40$.
+Jednakże oba regulatory DMC mają większy obszar stabilności dla obiektu o podobnym $T_o$, oraz mniejszy obszar stabilności dla obiektu o większym $T_o$.
+\end{document}
+

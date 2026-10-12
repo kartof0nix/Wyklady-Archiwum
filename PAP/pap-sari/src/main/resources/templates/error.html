@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #d32f2f;
+            margin-top: 0;
+        }
+        .error-code {
+            font-size: 48px;
+            font-weight: bold;
+            color: #d32f2f;
+            margin: 10px 0;
+        }
+        .error-message {
+            font-size: 18px;
+            color: #333;
+            margin: 15px 0;
+        }
+        .debug-info {
+            background-color: #f9f9f9;
+            border-left: 4px solid #d32f2f;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+        .info-row {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        .label {
+            font-weight: bold;
+            color: #555;
+            display: inline-block;
+            width: 150px;
+        }
+        .value {
+            color: #333;
+            word-break: break-all;
+        }
+        .timestamp {
+            color: #999;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚠️ An Error Occurred</h1>
+        
+        <div class="error-code" th:text="${status}">500</div>
+        
+        <div class="error-message" th:if="${error}">
+            <strong>Error:</strong> <span th:text="${error}">An error occurred</span>
+        </div>
+        
+        <div class="error-message" th:if="${message}">
+            <strong>Message:</strong> <span th:text="${message}">No message available</span>
+        </div>
+
+        <div class="debug-info">
+            <div class="info-row">
+                <span class="label">Status Code:</span>
+                <span class="value" th:text="${status}">500</span>
+            </div>
+            
+            <div class="info-row" th:if="${timestamp}">
+                <span class="label">Timestamp:</span>
+                <span class="value" th:text="${timestamp}">-</span>
+            </div>
+            
+            <div class="info-row" th:if="${path}">
+                <span class="label">Request Path:</span>
+                <span class="value" th:text="${path}">-</span>
+            </div>
+            
+            <div class="info-row" th:if="${exception}">
+                <span class="label">Exception:</span>
+                <span class="value" th:text="${exception}">-</span>
+            </div>
+            
+            <div class="info-row" th:if="${trace}">
+                <span class="label">Stack Trace:</span>
+                <pre style="margin: 10px 0 0 0; color: #d32f2f;" th:text="${trace}"></pre>
+            </div>
+            <div class="info-row" th:if="${stacktrace}">
+                <span class="label">Stack Trace 2:</span>
+                <pre style="margin: 10px 0 0 0; color: #d32f2f;" th:text="${stacktrace}"></pre>
+            </div>
+
+        </div>
+        
+        <div class="timestamp">
+            Generated at: <span th:text="${T(java.time.LocalDateTime).now()}">-</span>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+build-job:
+  stage: build
+  script:
+    - mvn clean compile
+
+test-job1:
+  stage: test
+  script:
+    - mvn clean test
+    - ./test_server.sh 
+
+# test-job2:
+#   stage: test
+#   script:
+#     - docker compose up --build -d
+# deploy-prod:
+#   stage: deploy
+#   script:
+#     - echo "This job deploys something from the $CI_COMMIT_BRANCH branch."
+#   environment: production

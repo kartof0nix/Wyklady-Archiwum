@@ -1,0 +1,365 @@
+% !TEX encoding = utf8
+\chapter{Rysunki}
+\section{Wstawianie rysunków w~pliku źródłowym}
+Do wstawienia rysunków używamy otoczenia \verb|figure|. W~kodzie źródłowym umieszczamy polecenia:
+\begin{lstlisting}[style=customlatex,frame=single]
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5]{rysunki/kontynenty}
+	\caption{Kontynenty (wikipedia)}
+	\label{rys_kontynenty}
+\end{figure}
+\end{lstlisting}
+co w~dokumencie skutkuje wstawieniem rys. \ref{rys_kontynenty}. Analogicznie jak w~przypadku wzorów matematycznych i~tabeli, poleceniem \verb|\label{rys_kontynenty}| nadajemy rysunkowi unikalny identyfikator. Aby odwołać się w~tekście do rysunku, wystarczy użyć polecenia \verb|\ref{rys_kontynenty}|. W~tekście źródłowym piszemy: \verb|rys. \ref{rys_kontynenty}|, co w~gotowym dokumencie zostaje złożone jako \emph{rys. \ref{rys_kontynenty}}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.5]{rysunki/kontynenty}
+\caption{Kontynenty (wikipedia)}
+\label{rys_kontynenty}
+\end{figure}
+
+\section{Narzędzia}
+Do wykonywania rysunków schematów blokowych można użyć wielu programów, np. komercyjny program \texttt{Corel Draw}. Jako darmowe narzędzie można polecić program \verb+draw.io+ (\url{https://www.drawio.com/}), natomiast przebiegi sygnałów należy wykonać w~programie \texttt{MATLAB} lub \texttt{Pyhthon} (w~zależności od wymagań). Reprezentacje graficzne modeli można również wykonać w~programie program \verb+draw.io+, ale najłatwiej i~najszybciej użyć do tego celu program \texttt{Simulink}, a~następnie skopiować jako grafikę (kopia ekranu) lub wykonać wydruk do pliku pdf.
+
+\section{Jakość plików graficznych}
+Aby otrzymać odpowiednią jakość dokumentu rekomendowane jest użycie rysunków w~formacie \verb+pdf+, ewentualnie \verb+png+, ale o~wysokiej rozdzielczości, np. 400 dpi. Nie używamy rysunków zapisanych w~formacie \verb+bmp+ lub \verb+jpg+, jedynym wyjątkiem są zdjęcia.
+
+\section{Podpisy osi}
+Osie każdego rysunku powinny być podpisane. Jeżeli jednak mamy kilka wykresów umieszczonych pionowo, a~na osi poziomej jest to samo oznaczenie (najczęściej czas), podpis można umieścić tylko pod ostatnim rysunkiem składowym.
+
+\section{Wiele wykresów na jednym rysunku}
+Jeżeli na jednym rysunku znajduje się kilka wykresów, należy na nim umieścić legendę, w~której definiuje się jakim zmiennym lub wartościom parametru odpowiadają kolejne przebiegi. Nie stosować wyjaśnień w~podpisie rysunku (lub w~tekście) typu: \emph{linią czerwoną oznaczono\ldots, linią przerywaną oznaczono\ldots,} itp.
+
+Na jednym wykresie umieszczamy zazwyczaj przebieg dla różnych wartości parametru, konfiguracji algorytmu lub warunków pracy. Umieszczenie kilku różnych przebiegów na jednym rysunku jest możliwe, ale tylko wówczas, gdy są one widoczne dla wybranego ustawienia zakresu osi. Na przykład, umieszczenie na rysunku dwóch funkcji, z~czego jedna przyjmuje bardzo małe wartości, a~druga bardzo duże, jest możliwe tylko wówczas, gdy zastosujemy logarytmiczną oś pionową. Jeżeli przebiegi mają istotnie różne wartości, możemy zastosować dwie osie pionowe (po prawej i~lewej stronie), wyskalowane w~odmienny sposób.
+
+\section{Wiele różnych wykresów na jednym rysunku}
+Jeżeli na jednym rysunku występuje kilka przebiegów i~nie są one położone blisko siebie, do kolejnych przebiegów stosujemy różne kolory, ale wszystkie mogą być narysowane linią ciągłą. Należy zastosować kolory różniące się od siebie w~znacznym stopniu, nie można stosować kolorów podobnych, np. kilku odcieni tego samego koloru. Najlepiej zastosować standardowy zestaw kolorów, dostępny w~języku \texttt{MATLAB} lub \texttt{Python}.
+
+\section{Wiele zbliżonych wykresów na jednym rysunku}
+Jeżeli na jednym rysunku występuje kilka przebiegów i~są one położone blisko siebie, oprócz różnych kolorów kolejnych przebiegów musimy zastosować różne rodzaje linii. Jeżeli, na przykład, na wykresie będzie linia ciągła, przerywana i~kropkowana, istotna jest kolejność rysowania kolejnych przebiegów. Zaczynamy od linii ciągłej, następnie rysujemy linę przerywaną, na końcu kropkowaną. Jeżeli linię ciągłą narysujemy jako ostatnią, może ona (częściowo) przykryć pozostałem dwa przebiegi.
+
+\section{Skalowanie osi}
+Jeżeli wyświetlamy kilka przebiegów czasowych na kilku rysunkach, należy zadbać aby skala czasu była taka sama. Jeżeli to możliwe, należy zadbać aby oś pionowa na rysunkach przedstawiających ten sam sygnał miała identyczny zakres.
+
+\section{Wielkość czcionki}
+Wielkość czcionki użytej w~podpisach osi oraz w~legendzie powinna być taka sama lub zbliżona do wielkości czcionki w~podpisie rysunku (jest ona zwykle nieco mniejsza niż czcionka użyta w~tekście). Bardzo duże czcionki są nienaturalne i~wizualnie psują wygląd dokumentu, natomiast czcionki zbyt małe uniemożliwiają interpretację wykresów.
+
+\section{Grubość linii}
+Należy zwrócić uwagę czy standardowa grubość linii stosowana na rysunkach dobrze prezentuje się w~dokumencie. Modyfikacje grubości linii są szczególnie konieczne wówczas, gdy znacząco zmieniamy wymiary rysunków (skalujemy).
+
+\section{Skalowanie rysunków}
+Najlepiej wykorzystać w~dokumencie rysunki o~oryginalnych wymiarach, ewentualnie minimalnie zmodyfikowanych. Aby zachować oryginalne wymiary rysunku, rysunek wstawiamy poleceniem
+\begin{lstlisting}[style=customlatex,frame=single]
+\includegraphics[scale=1]{plikrysunku}
+\end{lstlisting} 
+Zachowanie oryginalnych wymiarów pozwala zachować wielkość znaków oraz grubość linii. Jeżeli skalowanie jest konieczne, staramy się aby skala tylko nieznacznie odbiegała od wartości 1.
+
+\section{Jednoczesne skalowanie wszystkich rysunków}
+Często w~całym dokumencie warto wprowadzić jednakowe (ale niewielkie) skalowanie rysunków. W~preambule dokumentu definiujemy skalę rysunków
+\begin{lstlisting}[style=customlatex,frame=single]
+\newcommand{\skalarysunkow}{liczba}
+\end{lstlisting} 
+gdzie parametr \verb+liczba+ jest wspólną skalą wszystkich rysunków (liczba bliska wartości 1). Wymiary wszystkich rysunków uwzględniają skalę w~zależności od wymiarów oryginalnych plików z~rysunkami
+\begin{lstlisting}[style=customlatex,frame=single]
+\includegraphics[scale=\skalarysunkow\figurescale]{plikrysunku}
+\end{lstlisting} 
+lub w~zależności od szerokości tekstu
+\begin{lstlisting}[style=customlatex,frame=single]
+\includegraphics[width=\skalarysunkow\textwidth]{plikrysunku}
+\end{lstlisting} 
+Modyfikujemy wartość parametru \verb+liczba+ i~oceniamy czy dokument spełnia nasze wymagania, np. mieści się na założonej liczbie stron.
+
+\section{Polecenia plot i~stairs}
+Polecenie \verb+plot+ łączy kolejne punkty odcinkami, które aproksymują kolejne próbki danych. Wykorzystuje się je przy prezentacji wyników, których pomiar dokonywany jest w~dyskretnych chwilach, lecz wartości sygnału zmieniają się w~sposób ciągły, a~nie skokowy. Przykład: wykres przebiegu pozycji obiektu w~czasie (ogólnie: wyjścia procesu). Polecenie \verb+stairs+ łączy kolejne punkty odcinkami równoległymi do osi poziomej. Wykorzystuje się je do prezentacji wyników, których pomiar dokonywany jest w~dyskretnych chwilach, lecz wartości sygnału zmieniają się w~sposób skokowy, a~nie ciągły. Przykład: wykres sygnału okresowo zmieniającego się generowanego przez sterownik programowalny (ogólnie: sygnały wartości zadanych wyjść oraz sygnały sterujące). Różnice między wykresami sygnałów uzyskanymi polecenieniami \texttt{plot} i~\texttt{stairs} przedstawiono na rys. \ref{r_plot_stairs}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=1]{rysunki/rysunek_plot_stairs}
+\caption{Przykładowe wykresy sygnałów uzyskane poleceniem \texttt{plot} i~\texttt{stairs}}
+\label{r_plot_stairs}
+\end{figure}
+
+\section{Nadmiar rysunków}
+Lepiej w~sprawozdaniu zamieścić zbyt dużo rysunków, przedstawiających wyniki dla wielu różnych kombinacji parametrów, niż przedstawić wyniki fragmentaryczne, np. tylko dla jednej kombinacji parametrów. Takie przedstawienie wyników automatycznie budzi podejrzenia, że algorytm działa poprawnie tylko dla wybranego zestawu parametrów.
+
+\section{Dobór kolorów}
+\subsection{\texttt{MATLAB}}
+Uwaga: nie stosujemy starej palety kolorów systemu \texttt{MATLAB}, przedstawionej w~tab.~\ref{r_zestaw_kolorow_MATLAB_historia}. Należy zastosować standardową paletę kolorów, użytą w~pakiecie \texttt{MATLAB} od wersji 2014b, która została przedstawiona w~tab.~\ref{r_zestaw_kolorow}.
+
+\definecolor{staryniebieski}{rgb}{0,0,1}
+\definecolor{staryczerwony}{rgb}{1,0,0}	
+\definecolor{staryzolty}{rgb}{1,1,0}		
+\definecolor{staryfioletowy}{rgb}{1,0,1}	
+\definecolor{staryzielony}{rgb}{0,1,0}
+\definecolor{staryjasnoniebieski}{rgb}{0,1,1}
+\definecolor{czarny}{rgb}{0,0,0}
+
+\begin{table}[H]
+\caption{Stara paleta 7 kolorów systemu \texttt{MATLAB} (nie używać)}
+\label{r_zestaw_kolorow_MATLAB_historia}
+\renewcommand{\arraystretch}{1.25}
+	\centering
+	\begin{small}
+		\begin{tabular}{|p{3.5cm}|p{4cm}|}
+			\hline
+			%\multicolumn{1}{|c|}{Nazwa koloru\rule{0pt}{3.5mm}} & \multicolumn{1}{|c|}{} \\ \hline
+			\verb|'r': RGB=[1 0 0]| & \cellcolor{staryczerwony}\\
+			\verb|'g': RGB=[0 1 0]| & \cellcolor{staryzielony}\\
+			\verb|'b': RGB=[0 0 1]| & \cellcolor{staryniebieski}\\
+			\verb|'c': RGB=[0 1 1]| & \cellcolor{staryjasnoniebieski}\\
+			\verb|'m': RGB=[1 0 1]| & \cellcolor{staryfioletowy}\\
+			\verb|'y': RGB=[1 1 0]| & \cellcolor{staryzolty}\\
+			\verb|'k': RGB=[0 0 0]| & \cellcolor{czarny}\\
+			\hline
+		\end{tabular}
+	\end{small}
+\end{table}
+
+\definecolor{niebieski}{rgb}{0,0.447,0.741}
+\definecolor{czerwony}{rgb}{0.85,0.325,0.098}	
+\definecolor{zolty}{rgb}{0.929,0.694,0.125}		
+\definecolor{fioletowy}{rgb}{0.494,0.184,0.556}	
+\definecolor{zielony}{rgb}{0.466,0.674,0.188}
+\definecolor{jasnoniebieski}{rgb}{0.301,0.745,0.933}
+\definecolor{ciemnioczerwony}{rgb}{0.635,0.078,0.184}
+
+\begin{table}[H]
+\caption{Standardowa paleta 7 kolorów}
+\label{r_zestaw_kolorow}
+\renewcommand{\arraystretch}{1.25}
+	\centering
+	\begin{small}
+		\begin{tabular}{|p{5cm}|p{4cm}|}
+			\hline
+			%\multicolumn{1}{|c|}{Nazwa koloru\rule{0pt}{3.5mm}} & \multicolumn{1}{|c|}{} \\ \hline
+			\verb|RGB=[0 0.4470 0.7410]| & \cellcolor{niebieski}\\
+			\verb|RGB=[0.8500 0.3250 0.0980]| & \cellcolor{czerwony}\\
+			\verb|RGB=[0.9290 0.6940 0.1250]| & \cellcolor{zolty}\\
+			\verb|RGB=[0.4940 0.1840 0.5560]| & \cellcolor{fioletowy}\\
+			\verb|RGB=[0.4660 0.6740 0.1880]| & \cellcolor{zielony}\\
+			\verb|RGB=[0.3010 0.7450 0.9330]| & \cellcolor{jasnoniebieski}\\
+			\verb|RGB=[0.6350 0.0780 0.1840]| & \cellcolor{ciemnioczerwony}\\
+			\hline
+		\end{tabular}
+	\end{small}
+\end{table}
+
+Aktualne wersje systemu \texttt{MATLAB} automatycznie stosują kolejne kolory dla kolejnych poleceń \verb+plot+ lub \verb+stairs+ z~ze standardowej palety kolorów, przedstawionej w~tab. \ref{r_zestaw_kolorow}. Nie musimy stosować żadnych identyfikatorów kolorów. Co ważne, nie stosujemy identyfikatorów kolorów postaci \verb+'r'+, \verb+'g'+, \verb+'b'+, \verb+'c'+, \verb+'m'+, \verb+'y'+, \verb+'k'+, które wymuszają zastosowanie starej palety kolorów. Rozważmy plik \verb+kolory_matlab.m+ z~katalogu \verb+rysunki/programy+:
+\lstinputlisting[style=custommatlab]{./rysunki/programy/kolory_matlab.m}
+Powyższy skrypt generuje dwa rysunki, przy czym na pierwszym z~nich kolejne kolory są dobierane automatycznie, co osiągamy nie definiując żadnych identyfikatorów kolorów, na drugim rysunku używamy historycznej palety kolorów. Otrzymane rezultaty zamieszczono na rys. \ref{r_wykres_kolory1} i~rys. \ref{r_wykres_kolory2}. Kolory z~historycznej palety są zbyt jaskrawe, szczególnie zielony i~żółty.
+
+Od wersji 2023b system \texttt{MATLAB} oferuje dodatkowo następujące palety kolorów: \verb+gem12+, \verb+glow+, \verb+glow12+, \verb+sail+, \verb+reef+, \verb+meadow+, \verb+dye+, \verb+earth+. Paleta standardowa ma nazwę \verb+gem+ (lub \verb+default+).
+
+Poleceniem
+\begin{lstlisting}[style=custommatlab,frame=single]
+set(0,'defaulttextinterpreter','latex')
+\end{lstlisting} 
+aktywujemy interpreter \LaTeX a do oznaczeń osi wykresów, tytułów i~legend. Poleceniami
+\begin{lstlisting}[style=custommatlab,frame=single]
+set(0,'DefaultLineLineWidth',1)
+\end{lstlisting} 
+oraz
+\begin{lstlisting}[style=custommatlab,frame=single]
+set(0,'DefaultStairLineWidth',1)
+\end{lstlisting} 
+ustawiamy standardową grubość linii dla wszystkich rysunków wykonywanych, odpowiednio, poleceniami \verb|plot| i~\verb|stairs|.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=1]{rysunki/matlab_wykres_kolory1}
+\caption{Przykładowy rysunek wykonany w~systemie \texttt{MATLAB}: prawidłowy dobór kolorów}
+\label{r_wykres_kolory1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=1]{rysunki/matlab_wykres_kolory2}
+\caption{Przykładowy rysunek wykonany w~systemie \texttt{MATLAB}: nieprawidłowy dobór kolorów}
+\label{r_wykres_kolory2}
+\end{figure}
+
+\subsection{\texttt{Python}}
+Zastosujemy standardowy zestaw kolorów, który oferowany jest przez bibliotekę \verb+Matplotlib+. Analogicznie jak w~przypadku programu w~języku \texttt{MATLAB}, nie musimy stosować żadnych identyfikatorów kolorów, kolejne funkcje będą narysowane kolejnymi z~dostępnych kolorów. Rys. \ref{r_wykres_python} otrzymano w~wyniku uruchomienia pliku \verb+kolory_python.py+ z~katalogu \verb+rysunki/programy+:
+\lstinputlisting[style=custompython,frame=single]{rysunki/programy/kolory_python.py}
+
+Poleceniem
+\begin{lstlisting}[style=custompython,frame=single]
+plt.rcParams['text.usetex'] = True
+\end{lstlisting} 
+aktywujemy interpreter \LaTeX a do oznaczeń osi wykresów, tytułów i~legend. Poleceniem
+\begin{lstlisting}[style=custompython,frame=single]
+plt.rcParams['lines.linewidth'] = 1
+\end{lstlisting} 
+ustawiamy standardową grubość linii (dla wszystkich rysunków).
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=1]{rysunki/python_wykres}
+\caption{Przykładowy rysunek wykonany w~języku \texttt{Python}: prawidłowy dobór kolorów}
+\label{r_wykres_python}
+\end{figure}
+
+\section{Eksport rysunków}
+\subsection{\texttt{MATLAB}}
+\subsubsection{Wyniki symulacji wykonanych w~programie \texttt{Simulink}}
+Nie zamieszczamy w~sprawozdaniu zrzutów ekranu wyświetlaczy Scope, przykład podano na rys. \ref{r_scope_przekreslony}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.5]{rysunki/scope_przekreslony.png}
+\caption{Nie zamieszczamy w~sprawozdaniu zrzutów ekranu wyświetlaczy ,,Scope''}
+\label{r_scope_przekreslony}
+\end{figure}
+
+Wyniki symulacji, które zamierzamy narysować, przekazujemy z programu \texttt{Simulink} do systemu \texttt{MATLAB} przy użyciu bloku To Workspace (grupa Sinks). Jako format zapisu wyników (pole Save format) najlepiej wybrać Structure With Time (nie zapominamy wówczas o~wektorze czasu, musi być on podany jako pierwszy argument funkcji plot lub stairs). Dla symulacji z~czasem ciągłym jako okres próbkowania (Sample time) pozostawiamy $-1$, dla symulacji z~czasem dyskretnym -- podajemy wartość okresu próbkowania.
+
+\subsubsection{Nie powiększać rysunku na cały ekran}
+Rysunek wykonany w~systemie \texttt{MATLAB}, który następnie ma być zapisany w~pliku, nie powiększamy na cały ekran, gdyż ma on wówczas bardzo duże rozmiary i~wygenerowany pliki również będzie miał zbyt duży rozmiar. Przykład takiego rysunku przedstawiono na rys. \ref{r_plik400_duzy}. Jego czytelność jest bardzo zła (zbyt małe liczby i~symbole, zbyt cienkie linie).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{rysunki/plik400_duzy.png}
+\caption{Nie zamieszczamy w~sprawozdaniu bardzo dużych rysunków (powiększonych na cały ekran)}
+\label{r_plik400_duzy}
+\end{figure}
+
+\subsubsection{Nie korzystamy z~menu rysunku w~celu zapisu pliku}
+Nie zapisujemy rysunku do pliku z~menu okienka z~rysunkiem (\texttt{File->Save as}), ponieważ nie mamy wówczas możliwości wyboru jakości (rozdzielczości) rysunku, jedynie format pliku. Rysunki bitmapowe zapisywane są w~bardzo niskiej rozdzielczości.
+
+\subsubsection{Metoda 1}
+Rysunki zapisujemy poleceniem print o~przykładowej składni
+\begin{lstlisting}[style=custommatlab,frame=single]
+print('rys.png','-dpng','-r400')
+\end{lstlisting}
+Warto zastosować format \texttt{png}, pozwalający zachować dobry kompromis między jakością a~wielkościa plików (pliki \texttt{jpg} wyglądają znacznie gorzej w~dokumencie). Ostatnią opcją w~powyższym przykładzie definiujemy rozdzielczość.
+
+Zapis do pliku \texttt{pdf} wymaga składni
+\begin{lstlisting}[style=custommatlab,frame=single]
+print('rys.pdf','-dpdf')
+\end{lstlisting}
+Pliki \texttt{pdf} są zapisywane w~postaci A4 z~dużą ilością wolnego miejsca. Dlatego w~przypadku zapisu rysunków do plików \texttt{pdf} polecane są metody 2 oraz 3.
+
+\texttt{MATLAB} ma problemy z~dołączaniem czcionek (wbudowania) do~plików \texttt{eps}.
+
+\subsubsection{Metoda 2}
+Do eksportu rysunków do formatów wektorowych \texttt{eps} lub \texttt{pdf} polecany jest darmowy program \url{export_fig} (ma on bardzo rozbudowane możliwości, obsługuje wiele formatów plików, w~tym bimapowe). Eksport rysunku do pliku w~formacie \texttt{pdf} wykonuje się poleceniem
+\begin{lstlisting}[style=custommatlab,frame=single]
+export_fig rys.pdf -transparent
+\end{lstlisting}
+
+\subsubsection{Metoda 3}
+Od wersji 2020a \texttt{MATLAB} oferuje funkcję \url{exportgraphics}, przykłady użycia są następujące
+\begin{lstlisting}[style=custommatlab,frame=single]
+exportgraphics(gcf,'rys.png','Resolution',400)
+exportgraphics(gcf,'rys.pdf')
+exportgraphics(gcf,'rys.pdf','ContentType','vector')
+\end{lstlisting}
+W~przypadku plików wektorowych polecana jest składnia
+\begin{lstlisting}[style=custommatlab,frame=single]
+exportgraphics(gcf,'rys.pdf','ContentType','vector')
+\end{lstlisting}
+co wymusza dołączenie do pliku czcionek.
+
+\subsection{\texttt{Python}}
+Do zapisu rysunków do plików wykorzystujemy polecenie \verb|savefig| z~biblioteki \verb|Matplotlib|
+\begin{lstlisting}[style=custompython,frame=single]
+plt.savefig("rys.png")
+plt.savefig("rys.pdf")
+\end{lstlisting}
+W~przypadku rysunków bitmapowych można oczywiście zdefiniować ich rozdzielczość
+\begin{lstlisting}[style=custompython,frame=single]
+plt.savefig("rys.png",dpi=400)
+\end{lstlisting}
+
+\section{Modyfikacja wielkości rysunków}
+\subsection{\texttt{MATLAB}}
+Małe modyfikacje wielkości pliku rysunku wstawionego do sprawozdania są dopuszczalne (zmniejszanie/zwiększanie pliku w~sprawozdaniu), ale zazwyczaj rysunku nie skalujemy. Najlepiej dołączać rysunki w~następujący sposób
+\begin{lstlisting}[style=customlatex,frame=single]
+\includegraphics[scale=1]{plik}
+\end{lstlisting}
+Umożliwia to zachowanie ustawionych w~systemie \texttt{MATLAB} lub języku \texttt{Python} poprawnych wielkości czcionek, grubości linii itp. Przykład prawidłowego rysunku pokazano na rys. \ref{r_plik400}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=1]{rysunki/plik400.png}
+\caption{Rysunek o~poprawnych wymiarach (bez skalowania)}
+\label{r_plik400}
+\end{figure}
+
+Jeżeli zachodzi konieczność istotnego zmniejszenia/zwiększenia wielkości rysunków, można wykonać to ,,ręcznie'' w~systemie \texttt{MATLAB}, ale z~uwagi na wygodę i~powtarzalność, uniwersalnym rozwiązaniem jest zastosowania polecenia
+\begin{lstlisting}[style=custommatlab,frame=single]
+set(gcf,'Units','centimeters','Position', [pozycjax pozycjay ...
+ szerokość wysokość])
+\end{lstlisting}
+Rysunek o~zredukowanych wymiarach pokazano na rys. \ref{r_plik400_niski}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=1]{rysunki/rys_niski.png}
+\caption{Rysunek o~poprawnych wymiarach (bez skalowania), redukcja wysokości wykonana w~systemie \texttt{MATLAB}}
+\label{r_plik400_niski}
+\end{figure}
+
+\subsection{\texttt{Python}}
+Do modyfikacji standardowych wymiarów rysunków służy polecenie
+\begin{lstlisting}[style=custompython,frame=single]
+plt.rcParams['figure.figsize'] = [szerokość,wysokość]
+\end{lstlisting}
+
+\section{Modyfikacja wielkości czcionek}
+\subsection{\texttt{MATLAB}}
+Do zmiany wielkości czcionki użytej na rysunku służy polecenie
+\begin{lstlisting}[style=custommatlab,frame=single]
+set(gca,'fontsize',rozmiarczcionki)
+\end{lstlisting}
+gdzie \verb|rozmiarczcionki| jest liczbą naturalną. Na rys. \ref{r_niski_czcionki} pokazano przykład rysunku, dla którego rozmiar czcionki został zredukowany. Zwróćmy uwagę, że w~opisany sposób ustawiamy wielkość wszystkich czcionek na rysunku, a~więc czcionek użytych do oznaczeń liczb na osiach, w~podpisach osi rysunku, tytule oraz legendzie. Czasami bardziej korzystne jest ustawienie np. mniejszych czcionek do oznaczeń liczb na osiach oraz zastosowanie większych czcionek w~pozostałych elementach składowych rysunków. Należy wówczas ustawić wielkość czcionek stosowanych dla poszczególnych elementów rysunku, na przykład
+\begin{lstlisting}[style=custommatlab,frame=single]
+xlabel('...','fontsize',rozmiarczcionki)
+ylabel('...','fontsize',rozmiarczcionki)
+title('...','fontsize',rozmiarczcionki)
+legend('...','...','...','fontsize',rozmiarczcionki)
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=1]{rysunki/rys_niski_czcionki.png}
+\caption{Rysunek o~poprawnych wymiarach (bez skalowania), redukcja wysokości oraz zmiana wielkości czcionek wykonane w~systemie \texttt{MATLAB}}
+\label{r_niski_czcionki}
+\end{figure}
+
+\subsection{\texttt{Python}}
+Dla każdego elementu rysunków można zmienić wielkość czcionki, na przykład:
+\begin{lstlisting}[style=custompython,frame=single]
+plt.xlabel(r'$x$', fontsize=10)
+plt.ylabel(r'$y$', fontsize=10)
+plt.xticks(fontsize=8)
+plt.yticks(fontsize=8)
+\end{lstlisting}
+
+\section{Modyfikacja separatora dziesiętnego}
+\subsection{\texttt{MATLAB}}
+Aby zmienić separator dziesiętny dla osi poziomej, stosujemy instrukcje
+\begin{lstlisting}[style=custommatlab,frame=single]
+etykiety=get(gca,'XTickLabel');
+etykiety=strrep(etykiety(:),'.',',');
+set(gca,'XTickLabel',etykiety);
+\end{lstlisting}
+Analogicznie postępujemy dla osi pionowej.
+
+\subsection{\texttt{Python}}
+Aby zmienić separator dziesiętny dla obu osi, stosujemy instrukcje
+\begin{lstlisting}[style=custompython,frame=single]
+_,axes=plt.subplots()
+locale.setlocale(locale.LC_NUMERIC,"de_DE.UTF-8")
+axes.ticklabel_format(useLocale=True)
+\end{lstlisting}
+
+
+
+
+
+
+
+
+

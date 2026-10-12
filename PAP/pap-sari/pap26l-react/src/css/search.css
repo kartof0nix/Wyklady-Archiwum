@@ -1,0 +1,195 @@
+@import url(base.css);
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100vw;
+  max-width: 100vw;
+  align-items: stretch;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+
+/*
+:root {
+  --AppRoot-menu: 1fr;
+  --AppRoot-content: 1fr;
+} */
+
+.AppRoot{
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "menu content"
+    "footer footer";
+  grid-template-columns: 0fr 3fr;
+  /* grid-template-rows: min-content max-content min-content; */
+  min-height: 100vh;
+  grid-template-rows: min-content 1fr min-content;
+  align-items: stretch;
+  gap: 3px;
+}
+.AppRoot-Header{
+  grid-area: header;
+}
+
+.AppRoot-Menu{
+  /* border: 2px solid red; */
+  grid-area: menu;
+  height: 100%;
+}
+.AppRoot-Content{
+  grid-area: content;
+  height: 100%;
+
+}
+.AppRoot-Footer{
+  grid-area: footer;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+  /* background-color: var(--data-bg); */
+  width: fit-content;
+}
+
+.emoji-button{
+  border: var(--accent-border) 1px;
+  border-style: solid;
+
+}
+
+
+.input-group {
+  position: relative;
+  display: block;
+  text-align: center;
+  margin: 10px auto;
+  width: 100%;
+  max-width: 300px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+/* Główny kontener listy podpowiedzi */
+.suggestions-list-container {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  z-index: 999;
+  box-sizing: border-box;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+/* Pojedynczy element listy (wiersz) */
+.suggestions-list-container li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Przycisk wewnątrz podpowiedzi imitujący wiersz wyszukiwarki */
+.suggestion-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 0.95rem;
+  color: #333333;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Efekt najechania myszką na podpowiedź */
+.suggestion-btn:hover {
+  background-color: #f1f3f4;
+  color: #000000;
+}
+
+/* Ikona lokalizacji obok tekstu */
+.suggestion-icon {
+  font-size: 1rem;
+  filter: grayscale(40%);
+}
+
+/* Tekst podpowiedzi */
+.suggestion-text {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Ucinanie zbyt długich nazw stacji */
+}
+
+.input-group input[type="text"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+.input-group input[type="text"]:focus {
+  outline: none;
+  border-color: #4285f4;
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.2);
+}
+
+.connection-card {
+  background-color: #5555;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  text-align: left;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.route-point .platform {
+  display: block;
+  margin-top: 4px;
+  color: #70757a;
+  font-size: 0.85rem;
+  font-weight: normal;
+}

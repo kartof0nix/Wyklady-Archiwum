@@ -1,0 +1,86 @@
+classdef testDMCRegulator < matlab.unittest.TestCase
+
+    methods (Test)
+
+        function testCalcY0ZeroInput(testCase)
+            % If du = 0, output should be flat yk
+
+            s = [1 1];              % simple step response
+            N = 3;
+            Nu = 2;
+
+            reg = DMCRegulator(s, N, Nu);
+
+            reg.du = [0];         % no past input change
+
+            yk = 2;
+
+            Y0 = reg.calcY0(yk);
+
+            expected = yk * ones(N, 1);
+
+            testCase.verifyEqual(Y0, expected, 'AbsTol', 1e-12);
+        end
+
+
+        function testCalcY0Shape(testCase)
+            % Output must always be 1xN
+
+            s = [1 0];
+            N = 4;
+            Nu = 2;
+
+            reg = DMCRegulator(s, N, Nu);
+
+            reg.du = [1 2];
+
+            Y0 = reg.calcY0(1);
+
+            testCase.verifySize(Y0, [1 N]);
+        end
+
+
+        function testCalcY0EffectOfDu(testCase)
+            % Ensure du actually affects result
+
+            s = [1 0.5 0.2];
+            N = 3;
+            Nu = 2;
+
+            reg = DMCRegulator(s, N, Nu);
+
+            reg.Mp = eye(N);   % isolate effect (important for unit test)
+
+            reg.du = [1 0];
+
+            yk = 0;
+
+            Y0 = reg.calcY0(yk);
+
+            expected = [1 0 0]; % because Mp * [0 1]' (reversed du)
+
+            testCase.verifyEqual(Y0, expected, 'AbsTol', 1e-12);
+        end
+
+
+        function testCalcY0ConstantShift(testCase)
+            % yk shifts whole vector
+
+            s = [1 2];
+            N = 3;
+            Nu = 2;
+
+            reg = DMCRegulator(s, N, Nu);
+
+            reg.Mp = zeros(N); % isolate yk effect
+            reg.du = [5 6];
+
+            yk = 7;
+
+            Y0 = reg.calcY0(yk);
+
+            testCase.verifyEqual(Y0, 7 * ones(1, N));
+        end
+
+    end
+end

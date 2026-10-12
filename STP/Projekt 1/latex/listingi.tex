@@ -1,0 +1,36 @@
+% !TEX encoding = utf8
+\chapter{Listingi programów}
+Do zamieszczenia programów można zastosować otoczenie \verb+verbatim+, ale znacznie większe możliwości oferuje pakiet \verb+listings+. Przykładowy program w~języku C ma postać:
+\begin{lstlisting}[style=customc,frame=single] 
+//Hello World in C
+#include <stdio.h>
+int main (void)
+{
+   puts ("Hello World!");
+   return 0;
+}
+\end{lstlisting}
+natomiast przykładowy program w~języku \verb+MATLAB+ jest następujący:
+%\begin{lstlisting}[style=Matlab-editor]
+\begin{lstlisting}[style=custommatlab,frame=single]
+%Hello World in MATLAB
+clear all;
+
+disp('Hello World!');
+\end{lstlisting} 
+%
+%\begin{lstlisting}[style=Matlab-editor]
+%%Hello World in MATLAB
+%clear all;
+%
+%disp('Hello World!');
+%\end{lstlisting} 
+
+
+
+
+
+
+
+
+

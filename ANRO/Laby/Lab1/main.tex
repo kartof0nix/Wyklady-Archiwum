@@ -1,0 +1,185 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----% CLASSIC STEM PAPER TEMPLATE %------------%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----% SOURCE CODE LICENSE %--------------------%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% This template was drafted by Ethan Barry, but
+%%% has been created with tidbits from many diff-
+%%% erent StackExchange discussions. :)
+%%% You may have it under the terms
+%%% of the BSD 2-clause license. Go wild.
+%%% -----
+%%% THIS IS NOT OFFICIALLY ENDORSED BY THE UNIV-
+%%% ERSITY OF TEXAS AT TYLER, OR ITS FACULTY.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Frontmatter inspired by Mario Vilar's great
+%%% template at:
+%%%     github.com/mariovilar/Thesis-Template
+%%% No code from that document was used, however.
+
+%%%%%%% PRELUDE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper,
+               extrafontsizes,
+               11pt,
+               oneside,
+               final]{memoir}   % The superior LaTeX class.
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}             % memoir does not provide theorem environments.
+\usepackage[english]{babel}     % Split words correctly.
+\usepackage[export]{adjustbox}
+\usepackage{caption}
+                                % To change the font, alter the package import below.
+                                % But don't, unless you want a typographic abomination.
+                                % NOTE: If you change the font, it is very likely you
+                                %       will have to hunt down and remove the uses of \textsw
+                                %       and \swshape in this file, as many fonts do not provide
+                                %       swash italics. You've been warned!
+\usepackage{ebgaramond}[RawFeature={+hlig,+hist}]
+\usepackage{ebgaramond-maths}   % Make your math font awesome, too.
+\usepackage{fontenc}
+\usepackage{graphicx}
+\usepackage{gensymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}          % Makes adjustments to spacing.
+\usepackage{pgfpages}
+\usepackage{quiver}             % Use <https://q.uiver.app/> to draw tikz diagrams!
+\usepackage{tikz}
+                                % The package below is needed by ebgaramond-maths.
+% \usepackage[math-style=ISO, bold-style=ISO]{unicode-math}
+
+\usepackage{xcolor}
+\usepackage{xfrac}              % Proper 'slanted' fractions.
+
+\usepackage{lipsum}             % Remove this when not in use.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----% GLOBAL VARIABLES %-----------------------%
+
+%%% Set these to your desired values if you want
+%%% to use the titlepage.
+\newcommand{\thedocumenttitle}{Sprawozdanie Anatomia Robotów}
+\newcommand{\thedepartment}{Wydział Elektroniki i Technik Informacyjnych}
+\newcommand{\theuniversity}{Lab 1 - Grupa 2}
+\newcommand{\thepublisher}{UT Tyler Press}
+\newcommand{\theamsclassif}{00000, 10101}
+\newcommand{\thecity}{Warsaw}
+\newcommand{\thecountry}{Poland}
+\newcommand{\theauthors}{Karol Bonat, Wojciech Zieliński}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----% PAGE LAYOUT %----------------------------%
+
+%%% The memoir class makes headings a breeze.
+%%% Just do
+%%% \makeXhead{<style>}{<left>}{<center>}{<right>}
+%%% to set up the heading style.
+\makepagestyle{myheadings}
+\makeevenhead{myheadings}{\thepage}{\scshape{\MakeTextLowercase\thedocumenttitle}}{}
+\makeoddhead{myheadings}{}{\scshape{chapter~\thechapter}}{\thepage}
+\pagestyle{myheadings}
+
+%-----% MARGINS & TYPEBLOCK %--------------------%
+
+%%% This template includes a large right margin
+%%% for margin notes. Margin notes should be used
+%%% to introduce variables, terms, &c.
+\setlrmarginsandblock{0.85in}{1.65in}{*}    % Left-right margins.
+\setulmarginsandblock{0.85in}{1in}{*}       % Upper-lower margins.
+\setmarginnotes{2em}{7em}{2em}              % Better spacing for margin notes on letterpaper.
+\setheadfoot{0.2in}{0.4in}
+\checkandfixthelayout[lines]                % THIS MUST BE CALLED.
+\OnehalfSpacing                             % Like double-spacing, but better.
+
+%-----% HEADINGS & SECTIONS %--------------------%
+\chapterstyle{thatcher}                     % Multiple choices available. This one fits the template well.
+\setbeforesecskip{3ex}                      % Set document division appearances.
+\setbeforesubsecskip{3ex}
+\setsecheadstyle{\raggedright\Large\scshape}
+\setsubsecheadstyle{\raggedright\large\scshape}
+\setsubsubsecheadstyle{\raggedright\large\swshape}
+
+\maxsecnumdepth{subsubsection}              % Everything down to subsubsections will be numbered.
+\setsecnumdepth{subsubsection}
+
+%-----% REFERENCES & NAVIGATION %----------------%
+\setcounter{tocdepth}{2}                    % What division level appears in the ToC. 2 means subsection.
+
+%-----% MATH FORMATTING %------------------------%
+
+%%% NOTE: If you don't like the short math env.
+%%%       names, this is the place to change them!
+\theoremstyle{plain}                        % See amsthm for details on this section.
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prp}{Proposition}[section]
+
+\theoremstyle{definition}
+\newtheorem{dfn}{Definition}[section]
+
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+\newtheorem{nte}{Note}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----% THE DOCUMENT %---------------------------%
+\begin{document}
+
+%-----% THE TITLE PAGE %-------------------------%
+\setlrmarginsandblock{1in}{1in}{*}          % Center the title page material.
+\checkandfixthelayout                       % Must call this.
+\titlingpageend{\clearpage}{\clearpage}     % Eliminate extra blank pages. NOTE: If you use a twoside
+                                            %                                    layout, YOU MUST UNDO THIS!!!
+% \begin{titlingpage}
+  \begin{center}
+  \vspace*{1in}
+
+  {\LARGE\itshape 10.03.2026}
+
+  \vspace{0.25in}
+
+  {\Huge\scshape \thedocumenttitle}
+  
+  \theuniversity
+
+  \thedepartment
+
+
+  \vspace{0.25in}
+  \newcommand{\theoldtabcolsep}{\tabcolsep}
+  \setlength{\tabcolsep}{0.25in}
+
+  \begin{tabular}{c}
+       {\scshape}\\
+       {\verb||}\end{tabular}
+  \setlength{\tabcolsep}{\theoldtabcolsep}
+
+  \theauthors
+  \vfill
+
+  % \includegraphics[width=3in]{WUT.png}        
+
+  \vspace{1in}
+
+  \end{center}
+% \end{titlingpage}
+\newpage
+\chapter{Projekt}
+
+
+\section{Sekcja 1}
+\subsection{SS1}
+
+\subsection{SS2}
+
+
+%%%%% END OF DOCUMENT %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
